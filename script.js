@@ -1,4 +1,3 @@
-
 (function () {
     const LANG_TEXT = {
         tr: {
@@ -20,70 +19,85 @@
             aiWelcomeMsg: "Merhaba! Ben diş sağlığı yapay zeka asistanınızım. İmplantlar hakkında ne öğrenmek istersiniz?",
             searchPlaceholder: "Platformda bilgi ara...",
             aiPlaceholder: "Yapay zekaya sorun...",
+            aiThinking: "Düşünüyor...",
+            aiNoReply: "Üzgünüm, şu an cevap veremiyorum.",
+            aiApiMissing: "Sistem Uyarısı: Lütfen script.js dosyasındaki API_KEY alanına Google Gemini anahtarınızı ekleyin.",
+            aiConnError: "Bağlantı hatası! Lütfen internetinizi kontrol edin.",
 
-            educationCards: "Eğitim Kartları",
+            profileModalTitle: "Profil Ayarları",
+            uploadPhotoBtn: "Fotoğraf Yükle",
+            labelName: "İsim Soyisim",
+            labelEmail: "E-posta Adresi",
+            labelRole: "Mevcut Rol",
+            labelNewPassword: "Yeni Şifre (İsteğe Bağlı)",
+            passwordPlaceholder: "Değiştirmek istemiyorsanız boş bırakın",
+            healthSectionTitle: "Sağlık & Diş Durumunuz",
+            labelAge: "Yaşınız",
+            agePlaceholder: "Yaşınızı yazınız (Örn: 35)",
+            labelMissingTeeth: "Eksik dişiniz var mı?",
+            optNotSpecified: "Seçmek İstemiyorum",
+            optMissingNone: "Hayır, yok",
+            optMissing1to2: "1 veya 2 adet eksik",
+            optMissing3Plus: "3 ve daha fazla eksik",
+            optMissingFull: "Tam dişsizlik (Hiç dişim yok)",
+            labelChronicDisease: "Kronik bir rahatsızlığınız var mı?",
+            optChronicNone: "Hayır, yok",
+            optChronicYes: "Evet, var",
+            labelChronicDetail: "Lütfen rahatsızlığınızı belirtiniz (Diyabet, Tansiyon vb.):",
+            chronicDetailPlaceholder: "Rahatsızlığınızı buraya yazınız",
+            labelSmoking: "Sigara kullanıyor musunuz?",
+            optSmokeNo: "Kullanmıyorum",
+            optSmokeYes: "Kullanıyorum",
+            saveChangesBtn: "Değişiklikleri Kaydet",
+
             eduModalTitle: "İmplant Eğitim Kartları",
-            eduIntroNote: "İmplant formları ve kullanıldığı klinik/anatomik durumlar hakkında bilgilendirme kartlarıdır; kesin planlama diş hekimi değerlendirmesiyle yapılır.",
+            eduIntroNote: "Güncel 3D implant simülasyonundaki anatomik kategoriler, geometriler, bağlantı arayüzleri ve klinik sistemler için bilgilendirme kartlarıdır.",
             indicationLabel: "Kullanıldığı durum / hastalık:",
-            eduCat0Title: "Temel İmplant Bilgileri (4 Kart)",
-            eduCat0Badge: "Temel Bilgi",
-            c0_t1: "İmplant Nedir?",
-            c0_d1: "Eksik diş kökünün yerini alan, biyouyumlu (genellikle titanyum veya zirkonyum) yapay diş köküdür; doğal diş görünümü ve çiğneme fonksiyonuna destek sağlar.",
-            c0_u1: "Çürük, travma, periodontal hastalık veya diş gelişim eksikliğine bağlı tek diş, çoklu diş ya da tam dişsizlik durumlarında değerlendirilir.",
-            c0_t2: "Tedavi Süreci ve Aşamaları",
-            c0_d2: "Klinik muayene ve radyolojik/3D değerlendirme sonrası implant yerleştirilir, kemikle kaynaşma (osseointegrasyon) süreci beklenir ve üst yapı protez tamamlanır.",
-            c0_u2: "Tedavi planı; eksik diş sayısı, çene kemiği durumu ve sistemik sağlık bulgularına göre hekim tarafından aşamalandırılır.",
-            c0_t3: "Kemik Yapısı ve Uygunluk",
-            c0_d3: "Çene kemiğinin genişliği, yüksekliği ve yoğunluğu implant planlamasında önemlidir; yetersiz kemik hacminde ek cerrahi yaklaşımlar değerlendirilebilir.",
-            c0_u3: "Diş çekimi sonrası kemik rezorpsiyonu, kontrolsüz diyabet veya sigara kullanımı gibi durumlarda risk ve uygunluk hekimce ayrıca incelenir.",
-            c0_t4: "Günlük Bakım ve Uzun Ömür",
-            c0_d4: "Düzenli diş fırçalama, arayüz temizliği ve hekim kontrolleri çevre dokuların sağlığını koruyarak implantın uzun süreli kullanımını destekler.",
-            c0_u4: "Peri-implant mukozit ve peri-implantitis gibi doku iltihaplarının önlenmesi için düzenli ağız hijyeni ve kontrol muayeneleri kritik önem taşır.",
-            eduCat1Title: "1. Kemik İçi (Endosteal) (6 Form)",
-            eduCat1Badge: "1. Kemik İçi (Endosteal)",
-            c1_t1: "Silindirik (Paralel Duvarlı) Vidalı İmplant",
-            c1_d1: "Boydan uca paralel vida formuna sahip, uygun kemik genişliği ve yüksekliğinde dengeli tutunma sağlayan yaygın implant formudur.",
-            c1_u1: "Çürük, travma veya periodontal nedenlerle oluşan tek ya da çoklu diş eksikliklerinde, kemik kalınlığının yeterli olduğu vakalarda değerlendirilir.",
-            c1_t2: "Konik (Kök Formlu) İmplant",
-            c1_d2: "Doğal diş köküne benzer şekilde apikale doğru daralan, kök anatomisine uyum ve kademeli sıkışma sunan formdur.",
-            c1_u2: "Çekim sonrası soketlere veya komşu kök eğimlerinin ya da anatomik girintilerin bulunduğu diş eksikliklerinde tercih edilir.",
-            c1_t3: "Hibrit Gövdeli İmplant",
-            c1_d3: "Üst kısmı silindirik, alt kısmı konik geometrili yapısıyla farklı kemik bölgelerinde esnek yerleşim sağlayan formdur.",
-            c1_u3: "Kemik yoğunluğunun bölgeden bölgeye değiştiği (kortikal ve trabeküler yapının farklılaştığı) kısmi diş eksikliklerinde kullanılır.",
-            c1_t4: "Vidasız Silindirik (Press-Fit) İmplant",
-            c1_d4: "Vida yivi bulunmayan, kemik yuvasına uyum ve sürtünme ile yerleşen implant yaklaşımıdır.",
-            c1_u4: "Uygun kemik yatağına sahip seçili diş eksikliklerinde mekanik uyum hedefiyle planlanır.",
-            c1_t5: "Blade (Bıçak / Plaka) İmplant",
-            c1_d5: "Dar çene kretleri için kemik dokusuna yerleştirilen yassı plaka formundaki gövde yapısıdır.",
-            c1_u5: "Yatay yönde daralmış (ince) çene kemiği nedeniyle standart silindirik implantın sığmadığı bölgesel diş eksikliklerinde değerlendirilir.",
-            c1_t6: "Kısa ve Mini İmplantlar",
-            c1_d6: "Dikey kemik yüksekliğinin sınırlı olduğu durumlarda tercih edilen kısa gövdeli veya ince çaplı seçeneklerdir.",
-            c1_u6: "Kemik erimesine (rezorpsiyon) veya sinüs/sinir yakınlığına bağlı dikey kemik yüksekliği azalmış olgularda ya da dar aralıklı diş eksikliklerinde kullanılır.",
-            eduCat2Title: "2. Özel Kafes, Plaka & Doku İçi (4 Form)",
-            eduCat2Badge: "2. Özel Kafes, Plaka & Doku İçi",
-            c2_t1: "Subperiostal (Kafes / Kemik Üstü) Yapılar",
-            c2_d1: "Kemik içine vidalanmak yerine kemik yüzeyinin üzerine, diş etinin altına oturan özel kafes/iskelet tasarımlardır.",
-            c2_u1: "İleri kemik kaybı bulunan ve kemik içi implant için yeterli kemik hacmi olmayan seçili parsiyel veya total dişsizlik durumlarında gündeme gelir.",
-            c2_t2: "Kişiye Özel Plaka ve Kafes Sistemleri",
-            c2_d2: "İleri kemik kayıplarında anatomiye uyumlu olarak planlanan plaka veya kafes destekli rekonstrüksiyon yaklaşımlarıdır.",
-            c2_u2: "Travma, tümör rezeksiyonu veya ileri alveoler kemik kaybı sonrası anatomik bütünlüğün desteklenmesi gereken vakalarda değerlendirilir.",
-            c2_t3: "İntramukozal (Doku İçi) Tutucular",
-            c2_d3: "Kemik yerine diş eti mukozasının içindeki sığ yuvalara tutunan, protez stabilitesini destekleyen doku içi yapılardır.",
-            c2_u3: "Kemik desteğinin sınırlı olduğu hareketli veya tam protez kullanıcılarında protez tutuculuğuna ek destek sağlamak amacıyla tanımlanır.",
-            c2_t4: "Özel Formlu Destek Yapıları",
-            c2_d4: "Standart silindirik/konik formların dışında, vakanın anatomik sınırlarına göre tanımlanan özel form seçenekleridir.",
-            c2_u4: "Standart implant formlarının yerleşimine elverişli olmayan, kişiye özel anatomik sapmaların bulunduğu diş eksikliklerinde incelenir.",
-            eduCat3Title: "3. İleri Anatomik Tutunma (3 Form)",
-            eduCat3Badge: "3. İleri Anatomik Tutunma",
-            c3_t1: "Zigomatik Yaklaşımlar",
-            c3_d1: "Üst çenede ileri kemik kaybı bulunan durumlarda tutunmanın elmacık kemiğinden (zigoma) sağlandığı ileri anatomik planlamalardır.",
-            c3_u1: "Üst çenede şiddetli kemik erimesi (maksiller atrofi) veya geniş sinüs pnömatizasyonu nedeniyle klasik implantların uygulanamadığı ileri dişsizlik vakalarında değerlendirilir.",
-            c3_t2: "Pterigoid / Tuber Bölgesi Yaklaşımları",
-            c3_d2: "Üst çene arka bölgesinde kemik yüksekliği yetersiz olduğunda pterigoid veya maksiller tüber bölgesinden destek alan yaklaşımlardır.",
-            c3_u2: "Üst çene arka bölgede ileri kemik kaybı ve sinüs sarkması bulunan diş eksikliklerinde alternatif arka destek sağlamak için planlanır.",
-            c3_t3: "Transosteal / İleri Kemik Ankrajı",
-            c3_d3: "İleri düzeyde kemik rezorpsiyonu olan özel olgularda alternatif anatomik tutunma noktalarını değerlendiren ileri yaklaşımlardır.",
-            c3_u3: "Ağır kemik kaybı veya önceki cerrahi ya da patolojik süreçlere bağlı ileri doku kayıplarında özel multidisipliner değerlendirmeyle ele alınır."
+            eduCat0Title: "1. Anatomik & Yapısal Kategoriler (3 Kart)",
+            eduCat0Badge: "2026 Standart",
+            eduCat0Badge2: "CAD/CAM & Niş",
+            eduCat0Badge3: "Greftsiz All-on-X",
+            c0_t1: "1. Kemik İçi (Endosteal) Sistemler",
+            c0_d1: "Çene kemiği içine yerleştirilen standart ve modern implant sistemleridir; yeterli kemik hacminde temel rehabilitasyon seçeneğidir.",
+            c0_u1: "Tek diş, parsiyel veya total diş eksikliklerinde yeterli alveoler kemik genişliği ve yüksekliği bulunan vakalarda değerlendirilir.",
+            c0_t2: "2. Çene Üstü & Özel Kafes Sistemler",
+            c0_d2: "Kemik içi yerleştirmenin sınırlı olduğu durumlarda kemik yüzeyi veya özel anatomik planlamalarla desteklenen kafes/kişiye özel sistemlerdir.",
+            c0_u2: "İleri kemik rezorpsiyonu, travma veya rekonstrüksiyon gerektiren seçili anatomik vakalarda hekim değerlendirmesiyle ele alınır.",
+            c0_t3: "3. Maksiller & Ekstra-Alveoler Sistemler",
+            c0_d3: "Üst çene arka bölgede kemik kaybı veya sinüs komşuluğu olan vakalarda alternatif anatomik tutunma noktalarına yönelen yaklaşımlardır.",
+            c0_u3: "İleri maksiller kemik kaybı ve sinüs pnömatizasyonu bulunan tam veya geniş dişsizlik vakalarında değerlendirilir.",
+
+            eduCat1Title: "2. 3D İmplant Geometrileri (5 Form)",
+            eduCat1Badge: "3D Geometri",
+            c1_t1: "Kök Formlu Konik (Tapered) İmplant",
+            c1_d1: "Apikale doğru daralan gövde yapısıyla yüksek primer stabilite ve kök anatomisine uyum sunan tasarımdır.",
+            c1_u1: "Çekim sonrası soketlere veya immediat yükleme planlanan uygun kemik yataklarında tercih edilir.",
+            c1_t2: "Paralel Duvarlı Silindirik İmplant",
+            c1_d2: "Boydan uca paralel duvar formu ile yoğun kemikte dengeli yük aktarımı ve stres dağılımı sağlayan klasik geometridir.",
+            c1_u2: "D1-D2 yoğun kortikal kemik yapısına sahip, yeterli yüksekliğe sahip bölgelerde değerlendirilir.",
+            c1_t3: "Hibrit Gövdeli (Silindirik Boyun + Konik Apeks)",
+            c1_d3: "Boyun bölgesinde düşük stres dağılımı, apikal bölgede yüksek mekanik tutunma hedefleyen hibrit formdur.",
+            c1_u3: "Farklı kemik yoğunluklarının bir arada görüldüğü bölgesel diş eksikliklerinde kullanılır.",
+            c1_t4: "Trabeküler Gözenekli / Yivsiz (Press-Fit & Ceramic)",
+            c1_d4: "Gözenekli yüzey mimarisi veya metalsiz seramik/zirkonya yaklaşımıyla doku ve kemik uyumunu hedefleyen seçenektir.",
+            c1_u4: "Estetik öncelikli bölgelerde veya metal hassasiyeti/seramik tercih edilen seçili vakalarda incelenir.",
+            c1_t5: "Kısa (< 6 mm) ve Mini (< 3.0 mm) İmplantlar",
+            c1_d5: "Dikey kemik yüksekliğinin kısıtlı olduğu durumlarda kısa gövde, dar kretlerde ise ince çap sunan çözümlerdir.",
+            c1_u5: "Sinüs/sinir yakınlığı veya kemik rezorpsiyonu nedeniyle dikey mesafenin azaldığı ya da dar aralıklı vakalarda kullanılır.",
+
+            eduCat2Title: "3. Parça Sayısı, Bağlantı Arayüzü ve Klinik Sistem (3 Kart)",
+            eduCat2Badge: "Parça Yapısı",
+            eduCat2Badge2: "Bağlantı Arayüzü",
+            eduCat2Badge3: "Klinik Sistem",
+            c2_t1: "Tek Parça (Monoblok) ve İki Parçalı (Modüler)",
+            c2_d1: "Monoblok sistemlerde gövde ve abutment tek parça iken modüler sistemlerde protez açısı ve restorasyon seçimi esnektir.",
+            c2_u1: "Dar alanlarda tek parça, açılı veya sonradan protez değişimi planlanan vakalarda iki parçalı yapı değerlendirilir.",
+            c2_t2: "Internal Hex, External Hex ve Morse Taper",
+            c2_d2: "İmplant ile üst yapı arasındaki mekanik kilitlenme ve sızdırmazlık geometrisini belirleyen bağlantı arayüzleridir.",
+            c2_u2: "Protetik restorasyonun stabilitesi, mikro-hareket kontrolü ve doku uyumuna göre hekim tarafından seçilir.",
+            c2_t3: "Straumann BLX / BLT Roxolid® SLActive®",
+            c2_d3: "Yüksek mekanik dayanımlı titanyum-zirkonyum alaşımı (Roxolid) ve hidrofilik yüzey teknolojisi (SLActive) ile öne çıkan klinik sistem örneğidir.",
+            c2_u3: "İmmediat yükleme, dar çaplı implant ihtiyacı veya hızlandırılmış osseointegrasyon hedeflenen uygun vakalarda planlanır."
         },
         en: {
             pageTitle: "Dental Implant Information Platform",
@@ -104,77 +118,107 @@
             aiWelcomeMsg: "Hello! I am your dental health AI assistant. What would you like to learn about implants?",
             searchPlaceholder: "Search information on platform...",
             aiPlaceholder: "Ask the AI...",
+            aiThinking: "Thinking...",
+            aiNoReply: "Sorry, I cannot answer right now.",
+            aiApiMissing: "System Notice: Please add your Google Gemini API key to API_KEY in script.js.",
+            aiConnError: "Connection error! Please check your internet connection.",
 
-            educationCards: "Education Cards",
+            profileModalTitle: "Profile Settings",
+            uploadPhotoBtn: "Upload Photo",
+            labelName: "Full Name",
+            labelEmail: "Email Address",
+            labelRole: "Current Role",
+            labelNewPassword: "New Password (Optional)",
+            passwordPlaceholder: "Leave blank if you do not want to change",
+            healthSectionTitle: "Health & Dental Status",
+            labelAge: "Your Age",
+            agePlaceholder: "Enter your age (e.g., 35)",
+            labelMissingTeeth: "Do you have missing teeth?",
+            optNotSpecified: "Prefer Not to Say",
+            optMissingNone: "No, none",
+            optMissing1to2: "1 or 2 missing",
+            optMissing3Plus: "3 or more missing",
+            optMissingFull: "Complete edentulism (No teeth)",
+            labelChronicDisease: "Do you have a chronic condition?",
+            optChronicNone: "No, none",
+            optChronicYes: "Yes, I do",
+            labelChronicDetail: "Please specify your condition (Diabetes, Hypertension, etc.):",
+            chronicDetailPlaceholder: "Enter your condition here",
+            labelSmoking: "Do you smoke?",
+            optSmokeNo: "I do not smoke",
+            optSmokeYes: "I smoke",
+            saveChangesBtn: "Save Changes",
+
             eduModalTitle: "Implant Education Cards",
-            eduIntroNote: "Informational cards covering implant forms and clinical/anatomical indications; final treatment planning requires a dentist evaluation.",
+            eduIntroNote: "Informational cards covering the anatomical categories, geometries, connection interfaces, and clinical systems in the updated 3D implant simulation.",
             indicationLabel: "Used in / condition:",
-            eduCat0Title: "Core Implant Information (4 Cards)",
-            eduCat0Badge: "Core Info",
-            c0_t1: "What Is a Dental Implant?",
-            c0_d1: "A biocompatible artificial tooth root (typically titanium or zirconia) that replaces a missing tooth root and supports natural appearance and chewing function.",
-            c0_u1: "Evaluated in single-tooth, multiple-tooth, or full-arch edentulism resulting from decay, trauma, periodontal disease, or congenitally missing teeth.",
-            c0_t2: "Treatment Process and Stages",
-            c0_d2: "After clinical exam and radiographic/3D assessment, the implant is placed, osseointegration takes place, and the final prosthetic crown/restoration is completed.",
-            c0_u2: "The treatment timeline is staged by the dentist based on missing tooth count, jawbone status, and systemic health factors.",
-            c0_t3: "Bone Structure and Suitability",
-            c0_d3: "Jawbone width, height, and density guide implant planning; additional surgical approaches may be considered when bone volume is limited.",
-            c0_u3: "Suitability and risk are specifically evaluated by a dentist in cases of post-extraction bone resorption, uncontrolled diabetes, or smoking.",
-            c0_t4: "Daily Care and Longevity",
-            c0_d4: "Consistent brushing, interdental cleaning, and routine dental checkups help maintain surrounding tissues and support long-term implant stability.",
-            c0_u4: "Regular oral hygiene and follow-up visits are essential to help prevent peri-implant mucositis and peri-implantitis.",
-            eduCat1Title: "1. Endosteal (6 Forms)",
-            eduCat1Badge: "1. Endosteal",
-            c1_t1: "Cylindrical (Parallel-Walled) Threaded Implant",
-            c1_d1: "A common implant form with parallel threads along its body, providing balanced stability where bone width and height are sufficient.",
-            c1_u1: "Evaluated in single or multiple tooth loss due to decay, trauma, or periodontal reasons when jawbone thickness is adequate.",
-            c1_t2: "Conical (Root-Form) Implant",
-            c1_d2: "A root-like design tapering toward the apex, offering anatomical adaptation and gradual stability.",
-            c1_u2: "Preferred in post-extraction sockets or tooth loss cases with adjacent root angulations or anatomical contours.",
-            c1_t3: "Hybrid-Body Implant",
-            c1_d3: "Features a cylindrical upper section and conical lower section for adaptable placement across varying bone regions.",
-            c1_u3: "Used in partial edentulism where bone density varies across regions (differing cortical and trabecular bone).",
-            c1_t4: "Threadless Cylindrical (Press-Fit) Implant",
-            c1_d4: "A design without screw threads that seats into the bone socket through anatomical fit and friction.",
-            c1_u4: "Planned for mechanical adaptation in selected tooth loss cases with a suitable bone bed.",
-            c1_t5: "Blade (Plate) Implant",
-            c1_d5: "A flat plate-shaped body inserted into the bone for narrow alveolar ridges.",
-            c1_u5: "Considered in localized tooth loss where horizontally narrow jawbone cannot accommodate a standard cylindrical implant.",
-            c1_t6: "Short and Mini Implants",
-            c1_d6: "Short-body or narrow-diameter options used when vertical bone height is limited.",
-            c1_u6: "Used when vertical bone height is reduced due to resorption or proximity to sinuses/nerves, or in narrow interdental spaces.",
-            eduCat2Title: "2. Special Cage, Plate & Tissue-Supported (4 Forms)",
-            eduCat2Badge: "2. Special Cage, Plate & Tissue",
-            c2_t1: "Subperiosteal (Framework) Structures",
-            c2_d1: "Custom framework structures placed on top of the bone surface beneath the gum rather than screwed into the bone.",
-            c2_u1: "Considered in selected partial or complete edentulism with advanced bone loss and insufficient bone volume for endosteal implants.",
-            c2_t2: "Custom Plate and Cage Systems",
-            c2_d2: "Anatomically tailored plate or cage reconstruction approaches for severe bone deficiencies.",
-            c2_u2: "Evaluated in cases requiring anatomical support after trauma, tumor resection, or advanced alveolar bone loss.",
-            c2_t3: "Intramucosal Retainers",
-            c2_d3: "Small tissue-level retainers engaging shallow sockets in the oral mucosa to support prosthesis stability.",
-            c2_u3: "Defined to provide additional retention support for removable or complete denture wearers with limited bone support.",
-            c2_t4: "Custom-Form Support Structures",
-            c2_d4: "Specialized form options defined by case-specific anatomical boundaries beyond standard cylindrical or conical shapes.",
-            c2_u4: "Examined in tooth loss cases with individualized anatomical variations unsuitable for standard implant forms.",
-            eduCat3Title: "3. Advanced Anatomical Anchorage (3 Forms)",
-            eduCat3Badge: "3. Advanced Anatomical Anchorage",
-            c3_t1: "Zygomatic Approaches",
-            c3_d1: "Advanced anatomical planning where anchorage is achieved in the cheekbone (zygoma) in cases of severe upper jaw bone loss.",
-            c3_u1: "Evaluated in severe maxillary atrophy or extensive sinus pneumatization where conventional implants cannot be placed.",
-            c3_t2: "Pterygoid / Tuberosity Approaches",
-            c3_d2: "Approaches obtaining support from the pterygoid or maxillary tuberosity region when posterior upper jaw height is limited.",
-            c3_u2: "Planned to provide alternative posterior support in posterior maxilla tooth loss with bone loss or sinus descent.",
-            c3_t3: "Transosteal / Advanced Bone Anchorage",
-            c3_d3: "Advanced approaches evaluating alternative anatomical anchorage points in cases of severe bone resorption.",
-            c3_u3: "Addressed via specialized multidisciplinary evaluation in severe tissue loss following major bone loss, surgery, or pathology."
+            eduCat0Title: "1. Anatomical & Structural Categories (3 Cards)",
+            eduCat0Badge: "2026 Standard",
+            eduCat0Badge2: "CAD/CAM & Niche",
+            eduCat0Badge3: "Graftless All-on-X",
+            c0_t1: "1. Endosteal Systems",
+            c0_d1: "Standard and modern implant systems placed within the jawbone; the primary rehabilitation option when bone volume is sufficient.",
+            c0_u1: "Evaluated in single-tooth, partial, or full edentulism when alveolar bone width and height are adequate.",
+            c0_t2: "2. Subperiosteal & Custom Cage Systems",
+            c0_d2: "Framework or patient-specific systems supporting the bone surface or specialized anatomical plans when endosteal placement is limited.",
+            c0_u2: "Considered under clinician evaluation in advanced bone resorption, trauma, or selected cases requiring reconstruction.",
+            c0_t3: "3. Maxillary & Extra-Alveolar Systems",
+            c0_d3: "Approaches targeting alternative anatomical anchorage points in cases of posterior upper jaw bone loss or sinus proximity.",
+            c0_u3: "Evaluated in extensive or full edentulism involving severe maxillary bone loss and sinus pneumatization.",
+
+            eduCat1Title: "2. 3D Implant Geometries (5 Forms)",
+            eduCat1Badge: "3D Geometry",
+            c1_t1: "Root-Form Tapered Implant",
+            c1_d1: "A design tapering toward the apex to support high primary stability and adaptation to root anatomy.",
+            c1_u1: "Preferred in post-extraction sockets or suitable bone beds planned for immediate loading.",
+            c1_t2: "Parallel-Walled Cylindrical Implant",
+            c1_d2: "A classic geometry with parallel walls along its length for balanced load transfer and stress distribution in dense bone.",
+            c1_u2: "Evaluated in regions with D1-D2 dense cortical bone and sufficient vertical height.",
+            c1_t3: "Hybrid Body (Cylindrical Neck + Conical Apex)",
+            c1_d3: "A hybrid form aiming for lower crestal stress distribution and strong apical mechanical engagement.",
+            c1_u3: "Used in localized tooth loss where bone density varies across different bone zones.",
+            c1_t4: "Trabecular Porous / Threadless (Press-Fit & Ceramic)",
+            c1_d4: "An option focusing on tissue and bone integration via porous architecture or metal-free ceramic/zirconia approaches.",
+            c1_u4: "Examined in esthetically sensitive zones or selected cases preferring ceramic or avoiding metal alloys.",
+            c1_t5: "Short (< 6 mm) and Mini (< 3.0 mm) Implants",
+            c1_d5: "Solutions offering shorter bodies for limited vertical bone height or narrower diameters for slender ridges.",
+            c1_u5: "Used when vertical height is reduced due to sinus/nerve proximity or resorption, or in narrow interdental spaces.",
+
+            eduCat2Title: "3. Piece Count, Connection Interface & Clinical System (3 Cards)",
+            eduCat2Badge: "Piece Design",
+            eduCat2Badge2: "Connection Interface",
+            eduCat2Badge3: "Clinical System",
+            c2_t1: "One-Piece (Monoblock) & Two-Piece (Modular)",
+            c2_d1: "Monoblock systems unite fixture and abutment in one piece, whereas modular systems offer flexibility in angulation and prosthetic choices.",
+            c2_u1: "One-piece is considered in narrow spaces; two-piece in angled cases or when future prosthetic changes are anticipated.",
+            c2_t2: "Internal Hex, External Hex & Morse Taper",
+            c2_d2: "Connection interfaces defining mechanical engagement, seating stability, and sealing geometry between implant and restoration.",
+            c2_u2: "Selected by the clinician based on prosthetic stability, micromotion control, and soft-tissue response.",
+            c2_t3: "Straumann BLX / BLT Roxolid® SLActive®",
+            c2_d3: "An example clinical system featuring a high-strength titanium-zirconium alloy (Roxolid) and hydrophilic surface technology (SLActive).",
+            c2_u3: "Planned in suitable cases targeting immediate loading, narrow-diameter implants, or accelerated osseointegration."
         }
     };
 
+    function syncLanguageToIframe(lang) {
+        const activeLang = lang === "en" ? "en" : "tr";
+        localStorage.setItem("siteLang", activeLang);
+        localStorage.setItem("lang", activeLang);
+        localStorage.setItem("i18nextLng", activeLang);
+
+        document.querySelectorAll("iframe").forEach((frame) => {
+            if (frame.contentWindow) {
+                frame.contentWindow.postMessage(
+                    { type: "SET_LANGUAGE", lang: activeLang },
+                    "*"
+                );
+            }
+        });
+    }
+
     function paintLanguage(lang) {
         const activeLang = lang === "en" ? "en" : "tr";
-        const dict = LANG_TEXT[activeLang];
-        localStorage.setItem("siteLang", activeLang);
+        const dict = LANG_TEXT[activeLang] || LANG_TEXT.tr;
         document.documentElement.lang = activeLang;
 
         if (dict.pageTitle) {
@@ -198,35 +242,123 @@
             searchInput.placeholder = dict.searchPlaceholder;
         }
 
-        const aiInput = document.getElementById("aiInput");
-        if (aiInput && dict.aiPlaceholder) {
-            aiInput.placeholder = dict.aiPlaceholder;
+        const aiInputEl = document.getElementById("aiInput");
+        if (aiInputEl && dict.aiPlaceholder) {
+            aiInputEl.placeholder = dict.aiPlaceholder;
         }
+
+        const passEl = document.getElementById("updatePassword");
+        if (passEl && dict.passwordPlaceholder) {
+            passEl.placeholder = dict.passwordPlaceholder;
+        }
+
+        const ageEl = document.getElementById("updateAge");
+        if (ageEl && dict.agePlaceholder) {
+            ageEl.placeholder = dict.agePlaceholder;
+        }
+
+        const detEl = document.getElementById("updateChronicDiseaseDetail");
+        if (detEl && dict.chronicDetailPlaceholder) {
+            detEl.placeholder = dict.chronicDetailPlaceholder;
+        }
+
+        syncLanguageToIframe(activeLang);
     }
 
     window.applyLanguage = paintLanguage;
 
-    document.addEventListener("click", function (e) {
-        const langBtn = e.target.closest("#langToggleBtn");
-        if (!langBtn) return;
+    window.addEventListener("message", function (event) {
+        const data = event.data;
+        if (!data || typeof data !== "object") return;
 
-        e.preventDefault();
-        e.stopPropagation();
-        const current = localStorage.getItem("siteLang") || "tr";
-        paintLanguage(current === "tr" ? "en" : "tr");
-    }, true);
+        if (
+            (data.type === "LANGUAGE_CHANGED" || data.type === "LANG_CHANGE") &&
+            (data.lang === "tr" || data.lang === "en")
+        ) {
+            const currentLang = localStorage.getItem("siteLang") || "tr";
+            if (currentLang !== data.lang) {
+                paintLanguage(data.lang);
+            }
+        }
+    });
 
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", () => {
-            paintLanguage(localStorage.getItem("siteLang") || "tr");
-        });
-    } else {
+    function getEduModal() {
+        return document.getElementById("educationModal") || document.getElementById("eduModal");
+    }
+
+    function openEducationView() {
+        const eduModal = getEduModal();
+        if (!eduModal) return;
+        eduModal.classList.add("active", "is-open");
+        eduModal.style.display = "flex";
+        document.body.style.overflow = "hidden";
         paintLanguage(localStorage.getItem("siteLang") || "tr");
     }
-})();// --------------------------------------------------------
+
+    function closeEducationView() {
+        const eduModal = getEduModal();
+        if (!eduModal) return;
+        eduModal.classList.remove("active", "is-open");
+        eduModal.style.display = "none";
+        document.body.style.overflow = "";
+    }
+
+    document.addEventListener("click", function (e) {
+        const langBtn = e.target.closest("#langToggleBtn");
+        if (langBtn) {
+            e.preventDefault();
+            e.stopPropagation();
+            const current = localStorage.getItem("siteLang") || "tr";
+            paintLanguage(current === "tr" ? "en" : "tr");
+            return;
+        }
+
+        const openEduTrigger = e.target.closest("#openEducationBtn, #openEduModal, [data-open-edu], .edu-open-btn");
+        if (openEduTrigger) {
+            e.preventDefault();
+            openEducationView();
+            return;
+        }
+
+        const closeEduTrigger = e.target.closest("#closeEducationModal, #closeEduModal");
+        const eduModal = getEduModal();
+        if (closeEduTrigger || (eduModal && e.target === eduModal)) {
+            closeEducationView();
+            return;
+        }
+
+        const tabBtn = e.target.closest(".edu-tab-btn");
+        if (tabBtn) {
+            const targetId = tabBtn.getAttribute("data-tab");
+            document.querySelectorAll(".edu-tab-btn").forEach((b) => b.classList.remove("active"));
+            document.querySelectorAll(".edu-tab-panel").forEach((p) => p.classList.remove("active"));
+            tabBtn.classList.add("active");
+            const panel = document.getElementById(targetId);
+            if (panel) panel.classList.add("active");
+        }
+    }, true);
+
+    function initIframeSync() {
+        const savedLang = localStorage.getItem("siteLang") || "tr";
+        paintLanguage(savedLang);
+        document.querySelectorAll("iframe").forEach((frame) => {
+            frame.addEventListener("load", () => {
+                syncLanguageToIframe(localStorage.getItem("siteLang") || "tr");
+            });
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initIframeSync);
+    } else {
+        initIframeSync();
+    }
+})();
+
+// --------------------------------------------------------
 // --- GELİŞTİRİCİ (DEV) MODU: OTOMATİK ADMİN GİRİŞİ ---
 // --------------------------------------------------------
-if (!localStorage.getItem('active_user')) {
+if (!localStorage.getItem("active_user")) {
     const devAdmin = {
         name: "Kurucu (Geliştirici)",
         email: "kurucu@sistem.com",
@@ -238,68 +370,76 @@ if (!localStorage.getItem('active_user')) {
         chronicDisease: "Belirtilmedi",
         smoking: "Belirtilmedi"
     };
-    localStorage.setItem('active_user', JSON.stringify(devAdmin));
-    window.location.reload(); 
+    localStorage.setItem("active_user", JSON.stringify(devAdmin));
+    window.location.reload();
 }
 
 // --------------------------------------------------------
 // UI ETKİLEŞİMLERİ (Menüler, Ayarlar)
 // --------------------------------------------------------
-const menuToggle = document.getElementById('menuToggle');
-const sidebar = document.getElementById('sidebar');
-menuToggle.addEventListener('click', () => sidebar.classList.toggle('active'));
+const menuToggle = document.getElementById("menuToggle");
+const sidebar = document.getElementById("sidebar");
+if (menuToggle && sidebar) {
+    menuToggle.addEventListener("click", () => sidebar.classList.toggle("active"));
+}
 
-const profileBtn = document.getElementById('profileBtn');
-const profileDropdown = document.getElementById('profileDropdown');
-profileBtn.addEventListener('click', () => profileDropdown.classList.toggle('active'));
+const profileBtn = document.getElementById("profileBtn");
+const profileDropdown = document.getElementById("profileDropdown");
+if (profileBtn && profileDropdown) {
+    profileBtn.addEventListener("click", () => profileDropdown.classList.toggle("active"));
+    document.addEventListener("click", (event) => {
+        if (!profileBtn.contains(event.target) && !profileDropdown.contains(event.target)) {
+            profileDropdown.classList.remove("active");
+        }
+    });
+}
 
-document.addEventListener('click', (event) => {
-    if (!profileBtn.contains(event.target) && !profileDropdown.contains(event.target)) {
-        profileDropdown.classList.remove('active');
-    }
-});
+const togglePanelBtn = document.getElementById("togglePanelBtn");
+const rightPanel = document.getElementById("rightPanel");
+if (togglePanelBtn && rightPanel) {
+    togglePanelBtn.addEventListener("click", () => rightPanel.classList.toggle("collapsed"));
+}
 
-const togglePanelBtn = document.getElementById('togglePanelBtn');
-const rightPanel = document.getElementById('rightPanel');
-togglePanelBtn.addEventListener('click', () => rightPanel.classList.toggle('collapsed'));
-
-const lightModeBtn = document.getElementById('lightModeBtn');
-const darkModeBtn = document.getElementById('darkModeBtn');
-lightModeBtn.addEventListener('click', () => document.body.classList.remove('dark-mode'));
-darkModeBtn.addEventListener('click', () => document.body.classList.add('dark-mode'));
-
+const lightModeBtn = document.getElementById("lightModeBtn");
+const darkModeBtn = document.getElementById("darkModeBtn");
+if (lightModeBtn) lightModeBtn.addEventListener("click", () => document.body.classList.remove("dark-mode"));
+if (darkModeBtn) darkModeBtn.addEventListener("click", () => document.body.classList.add("dark-mode"));
 
 // --------------------------------------------------------
 // --- GEMINI YAPAY ZEKA API ENTEGRASYONU ---
 // --------------------------------------------------------
-const API_KEY = "BURAYA_API_ANAHTARINI_YAPISTIR"; // Kendi anahtarını eklemeyi unutma
+const API_KEY = "BURAYA_API_ANAHTARINI_YAPISTIR";
 const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`;
 
-const aiInput = document.getElementById('aiInput');
-const aiSendBtn = document.getElementById('aiSendBtn');
-const chatHistory = document.getElementById('chatHistory');
+const aiInput = document.getElementById("aiInput");
+const aiSendBtn = document.getElementById("aiSendBtn");
+const chatHistory = document.getElementById("chatHistory");
 
 async function sendMessage() {
+    if (!aiInput || !chatHistory) return;
     const text = aiInput.value.trim();
     if (text === "") return;
 
-    const userMsgDiv = document.createElement('div');
-    userMsgDiv.className = 'message user-message';
+    const lang = localStorage.getItem("siteLang") || "tr";
+    const t = LANG_TEXT[lang] || LANG_TEXT.tr;
+
+    const userMsgDiv = document.createElement("div");
+    userMsgDiv.className = "message user-message";
     userMsgDiv.textContent = text;
     chatHistory.appendChild(userMsgDiv);
-    aiInput.value = '';
+    aiInput.value = "";
     chatHistory.scrollTop = chatHistory.scrollHeight;
 
-    const aiMsgDiv = document.createElement('div');
-    aiMsgDiv.className = 'message ai-message';
-    aiMsgDiv.textContent = "Düşünüyor...";
+    const aiMsgDiv = document.createElement("div");
+    aiMsgDiv.className = "message ai-message";
+    aiMsgDiv.textContent = t.aiThinking;
     chatHistory.appendChild(aiMsgDiv);
     chatHistory.scrollTop = chatHistory.scrollHeight;
 
     try {
         const response = await fetch(API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ contents: [{ parts: [{ text: text }] }] })
         });
 
@@ -307,106 +447,108 @@ async function sendMessage() {
 
         if (data.candidates && data.candidates.length > 0) {
             const replyText = data.candidates[0].content.parts[0].text;
-            aiMsgDiv.innerHTML = replyText.replace(/\n/g, '<br>');
+            aiMsgDiv.innerHTML = replyText.replace(/\n/g, "<br>");
         } else {
-            aiMsgDiv.textContent = "Üzgünüm, şu an cevap veremiyorum.";
+            aiMsgDiv.textContent = t.aiNoReply;
         }
     } catch (error) {
         console.error("Yapay Zeka Hatası:", error);
         if (API_KEY === "BURAYA_API_ANAHTARINI_YAPISTIR") {
-            aiMsgDiv.textContent = "Sistem Uyarısı: Lütfen script.js dosyasındaki API_KEY alanına Google Gemini anahtarınızı ekleyin.";
+            aiMsgDiv.textContent = t.aiApiMissing;
         } else {
-            aiMsgDiv.textContent = "Bağlantı hatası! Lütfen internetinizi kontrol edin.";
+            aiMsgDiv.textContent = t.aiConnError;
         }
     }
     chatHistory.scrollTop = chatHistory.scrollHeight;
 }
 
-aiInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendMessage(); });
-aiSendBtn.addEventListener('click', sendMessage);
-
+if (aiInput) aiInput.addEventListener("keypress", (e) => { if (e.key === "Enter") sendMessage(); });
+if (aiSendBtn) aiSendBtn.addEventListener("click", sendMessage);
 
 // --------------------------------------------------------
 // --- PROFİL FOTOĞRAFI, AYARLAR VE SAĞLIK VERİLERİ ---
 // --------------------------------------------------------
-const profileModal = document.getElementById('profileModal');
-const openProfileSettings = document.getElementById('openProfileSettings');
-const openProfileSettingsFromDropdown = document.getElementById('openProfileSettingsFromDropdown');
-const closeProfileModal = document.getElementById('closeProfileModal');
-const profileUpdateForm = document.getElementById('profileUpdateForm');
-const avatarUpload = document.getElementById('avatarUpload');
-const profileAvatarImg = document.getElementById('profileAvatarImg');
-const defaultAvatarIcon = document.getElementById('defaultAvatarIcon');
+const profileModal = document.getElementById("profileModal");
+const openProfileSettings = document.getElementById("openProfileSettings");
+const openProfileSettingsFromDropdown = document.getElementById("openProfileSettingsFromDropdown");
+const closeProfileModal = document.getElementById("closeProfileModal");
+const profileUpdateForm = document.getElementById("profileUpdateForm");
+const avatarUpload = document.getElementById("avatarUpload");
+const profileAvatarImg = document.getElementById("profileAvatarImg");
+const defaultAvatarIcon = document.getElementById("defaultAvatarIcon");
 
 let uploadedAvatarBase64 = "";
 
 function openProfileModal() {
-    const activeUser = JSON.parse(localStorage.getItem('active_user'));
+    const activeUser = JSON.parse(localStorage.getItem("active_user"));
     if (activeUser) {
-        document.getElementById('updateName').value = activeUser.name;
-        document.getElementById('updateEmail').value = activeUser.email;
-        document.getElementById('updateRole').value = activeUser.role;
-        document.getElementById('updatePassword').value = ""; 
+        document.getElementById("updateName").value = activeUser.name;
+        document.getElementById("updateEmail").value = activeUser.email;
+        document.getElementById("updateRole").value = activeUser.role;
+        document.getElementById("updatePassword").value = "";
 
-        document.getElementById('updateAge').value = activeUser.age || "";
-        document.getElementById('updateMissingTeeth').value = activeUser.missingTeeth || "Belirtilmedi";
-        document.getElementById('updateSmoking').value = activeUser.smoking || "Belirtilmedi";
+        document.getElementById("updateAge").value = activeUser.age || "";
+        document.getElementById("updateMissingTeeth").value = activeUser.missingTeeth || "Belirtilmedi";
+        document.getElementById("updateSmoking").value = activeUser.smoking || "Belirtilmedi";
 
-        // Hastalık bilgisini akıllıca oku
         const savedDisease = activeUser.chronicDisease || "Belirtilmedi";
-        const chronicSel = document.getElementById('updateChronicDiseaseSelect');
-        const chronicGrp = document.getElementById('chronicDiseaseDetailGroup');
-        const chronicDet = document.getElementById('updateChronicDiseaseDetail');
+        const chronicSel = document.getElementById("updateChronicDiseaseSelect");
+        const chronicGrp = document.getElementById("chronicDiseaseDetailGroup");
+        const chronicDet = document.getElementById("updateChronicDiseaseDetail");
 
         if (savedDisease === "Yok" || savedDisease === "Belirtilmedi") {
             chronicSel.value = savedDisease;
-            chronicGrp.style.display = 'none';
+            chronicGrp.style.display = "none";
             chronicDet.value = "";
         } else {
             chronicSel.value = "Var";
-            chronicGrp.style.display = 'block';
+            chronicGrp.style.display = "block";
             chronicDet.value = savedDisease;
         }
 
         if (activeUser.avatar) {
             profileAvatarImg.src = activeUser.avatar;
-            profileAvatarImg.style.display = 'block';
-            defaultAvatarIcon.style.display = 'none';
+            profileAvatarImg.style.display = "block";
+            defaultAvatarIcon.style.display = "none";
             uploadedAvatarBase64 = activeUser.avatar;
         } else {
-            profileAvatarImg.style.display = 'none';
-            defaultAvatarIcon.style.display = 'block';
+            profileAvatarImg.style.display = "none";
+            defaultAvatarIcon.style.display = "block";
             uploadedAvatarBase64 = "";
         }
     } else {
         alert("Lütfen profil ayarlarını görmek için önce giriş yapın.");
-        return; 
+        return;
     }
-    profileModal.classList.add('active');
-    sidebar.classList.remove('active'); 
+    if (profileModal) profileModal.classList.add("active");
+    if (sidebar) sidebar.classList.remove("active");
 }
 
-if (openProfileSettings) openProfileSettings.addEventListener('click', openProfileModal);
+if (openProfileSettings) openProfileSettings.addEventListener("click", openProfileModal);
 if (openProfileSettingsFromDropdown) {
-    openProfileSettingsFromDropdown.addEventListener('click', () => {
+    openProfileSettingsFromDropdown.addEventListener("click", () => {
         openProfileModal();
-        profileDropdown.classList.remove('active');
+        if (profileDropdown) profileDropdown.classList.remove("active");
     });
 }
 
-if (closeProfileModal) closeProfileModal.addEventListener('click', () => profileModal.classList.remove('active'));
-window.addEventListener('click', (e) => { if (e.target === profileModal) profileModal.classList.remove('active'); });
+if (closeProfileModal && profileModal) {
+    closeProfileModal.addEventListener("click", () => profileModal.classList.remove("active"));
+}
+window.addEventListener("click", (e) => {
+    if (profileModal && e.target === profileModal) profileModal.classList.remove("active");
+});
 
 if (avatarUpload) {
-    avatarUpload.addEventListener('change', function(e) {
+    avatarUpload.addEventListener("change", function (e) {
         const file = e.target.files[0];
         if (file) {
             const reader = new FileReader();
-            reader.onload = function(event) {
-                uploadedAvatarBase64 = event.target.result; 
+            reader.onload = function (event) {
+                uploadedAvatarBase64 = event.target.result;
                 profileAvatarImg.src = uploadedAvatarBase64;
-                profileAvatarImg.style.display = 'block';
-                defaultAvatarIcon.style.display = 'none';
+                profileAvatarImg.style.display = "block";
+                defaultAvatarIcon.style.display = "none";
             };
             reader.readAsDataURL(file);
         }
@@ -414,17 +556,17 @@ if (avatarUpload) {
 }
 
 if (profileUpdateForm) {
-    profileUpdateForm.addEventListener('submit', (e) => {
+    profileUpdateForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        const activeUser = JSON.parse(localStorage.getItem('active_user'));
-        let users = JSON.parse(localStorage.getItem('app_users')) || [];
+        const activeUser = JSON.parse(localStorage.getItem("active_user"));
+        let users = JSON.parse(localStorage.getItem("app_users")) || [];
 
-        const newName = document.getElementById('updateName').value;
-        const newEmail = document.getElementById('updateEmail').value;
-        const newPassword = document.getElementById('updatePassword').value;
+        const newName = document.getElementById("updateName").value;
+        const newEmail = document.getElementById("updateEmail").value;
+        const newPassword = document.getElementById("updatePassword").value;
 
         if (newEmail !== activeUser.email) {
-            const emailExists = users.some(u => u.email === newEmail);
+            const emailExists = users.some((u) => u.email === newEmail);
             if (emailExists) {
                 alert("Bu e-posta adresi başka bir hesaba ait! Lütfen farklı bir adres girin.");
                 return;
@@ -436,65 +578,68 @@ if (profileUpdateForm) {
         if (newPassword.trim() !== "") activeUser.password = newPassword;
         if (uploadedAvatarBase64 !== "") activeUser.avatar = uploadedAvatarBase64;
 
-        activeUser.age = document.getElementById('updateAge').value;
-        activeUser.missingTeeth = document.getElementById('updateMissingTeeth').value;
-        activeUser.smoking = document.getElementById('updateSmoking').value;
+        activeUser.age = document.getElementById("updateAge").value;
+        activeUser.missingTeeth = document.getElementById("updateMissingTeeth").value;
+        activeUser.smoking = document.getElementById("updateSmoking").value;
 
-        const selectedDisease = document.getElementById('updateChronicDiseaseSelect').value;
+        const selectedDisease = document.getElementById("updateChronicDiseaseSelect").value;
         if (selectedDisease === "Var") {
-            activeUser.chronicDisease = document.getElementById('updateChronicDiseaseDetail').value;
+            activeUser.chronicDisease = document.getElementById("updateChronicDiseaseDetail").value;
         } else {
             activeUser.chronicDisease = selectedDisease;
         }
 
-        localStorage.setItem('active_user', JSON.stringify(activeUser));
-        
-        const userIndex = users.findIndex(u => u.email === activeUser.email || u.name === activeUser.name);
+        localStorage.setItem("active_user", JSON.stringify(activeUser));
+
+        const userIndex = users.findIndex((u) => u.email === activeUser.email || u.name === activeUser.name);
         if (userIndex !== -1) {
             users[userIndex] = activeUser;
-            localStorage.setItem('app_users', JSON.stringify(users));
+            localStorage.setItem("app_users", JSON.stringify(users));
         }
 
         alert("Profil bilgileriniz başarıyla güncellendi!");
-        profileModal.classList.remove('active');
-        window.location.reload(); 
+        if (profileModal) profileModal.classList.remove("active");
+        window.location.reload();
     });
 }
 
-const chronicSelect = document.getElementById('updateChronicDiseaseSelect');
-const chronicDetailGroup = document.getElementById('chronicDiseaseDetailGroup');
+const chronicSelect = document.getElementById("updateChronicDiseaseSelect");
+const chronicDetailGroup = document.getElementById("chronicDiseaseDetailGroup");
 
 if (chronicSelect && chronicDetailGroup) {
-    chronicSelect.addEventListener('change', function() {
-        if (this.value === 'Var') {
-            chronicDetailGroup.style.display = 'block'; 
+    chronicSelect.addEventListener("change", function () {
+        if (this.value === "Var") {
+            chronicDetailGroup.style.display = "block";
         } else {
-            chronicDetailGroup.style.display = 'none';  
+            chronicDetailGroup.style.display = "none";
         }
     });
 }
 
 // --------------------------------------------------------
-// --- YENİ: GİZLİLİK POLİTİKASI MODALI VE KONTROL MERKEZİ ---
+// --- GİZLİLİK POLİTİKASI MODALI VE KONTROL MERKEZİ ---
 // --------------------------------------------------------
-const privacyModal = document.getElementById('privacyModal');
-const openPrivacyBtn = document.getElementById('openPrivacyBtn');
-const closePrivacyModal = document.getElementById('closePrivacyModal');
-const clearChatHistoryBtn = document.getElementById('clearChatHistoryBtn');
-const deleteAccountBtn = document.getElementById('deleteAccountBtn');
+const privacyModal = document.getElementById("privacyModal");
+const openPrivacyBtn = document.getElementById("openPrivacyBtn");
+const closePrivacyModal = document.getElementById("closePrivacyModal");
+const clearChatHistoryBtn = document.getElementById("clearChatHistoryBtn");
+const deleteAccountBtn = document.getElementById("deleteAccountBtn");
 
-if (openPrivacyBtn) {
-    openPrivacyBtn.addEventListener('click', () => {
-        privacyModal.classList.add('active');
-        sidebar.classList.remove('active'); 
+if (openPrivacyBtn && privacyModal) {
+    openPrivacyBtn.addEventListener("click", () => {
+        privacyModal.classList.add("active");
+        if (sidebar) sidebar.classList.remove("active");
     });
 }
-if (closePrivacyModal) closePrivacyModal.addEventListener('click', () => privacyModal.classList.remove('active'));
-window.addEventListener('click', (e) => { if (e.target === privacyModal) privacyModal.classList.remove('active'); });
+if (closePrivacyModal && privacyModal) {
+    closePrivacyModal.addEventListener("click", () => privacyModal.classList.remove("active"));
+}
+window.addEventListener("click", (e) => {
+    if (privacyModal && e.target === privacyModal) privacyModal.classList.remove("active");
+});
 
-// Yapay Zeka Sohbetini Sil
 if (clearChatHistoryBtn) {
-    clearChatHistoryBtn.addEventListener('click', () => {
+    clearChatHistoryBtn.addEventListener("click", () => {
         if (confirm("Yapay zeka ile olan tüm sohbet geçmişiniz silinecek. Emin misiniz?")) {
             if (chatHistory) {
                 chatHistory.innerHTML = `
@@ -504,26 +649,25 @@ if (clearChatHistoryBtn) {
                 `;
             }
             alert("Sohbet geçmişi başarıyla temizlendi.");
-            privacyModal.classList.remove('active');
+            if (privacyModal) privacyModal.classList.remove("active");
         }
     });
 }
 
-// Hesabı ve Verileri Tamamen Sil
 if (deleteAccountBtn) {
-    deleteAccountBtn.addEventListener('click', () => {
+    deleteAccountBtn.addEventListener("click", () => {
         if (confirm("DİKKAT: Hesabınız, sağlık verileriniz ve tüm kayıtlarınız sistemden KALICI olarak silinecektir. Bu işlem geri alınamaz!\n\nEmin misiniz?")) {
-            const activeUser = JSON.parse(localStorage.getItem('active_user'));
-            let users = JSON.parse(localStorage.getItem('app_users')) || [];
-            
+            const activeUser = JSON.parse(localStorage.getItem("active_user"));
+            let users = JSON.parse(localStorage.getItem("app_users")) || [];
+
             if (activeUser) {
-                users = users.filter(u => u.email !== activeUser.email);
-                localStorage.setItem('app_users', JSON.stringify(users));
+                users = users.filter((u) => u.email !== activeUser.email);
+                localStorage.setItem("app_users", JSON.stringify(users));
             }
-            localStorage.removeItem('active_user');
-            
+            localStorage.removeItem("active_user");
+
             alert("Unutulma hakkınız kullanıldı. Tüm verileriniz kalıcı olarak silindi. Çıkış yapılıyor...");
-            window.location.href = 'login.html';
+            window.location.href = "login.html";
         }
     });
 }
@@ -531,14 +675,14 @@ if (deleteAccountBtn) {
 // --------------------------------------------------------
 // --- GİRİŞ KONTROLÜ VE ÇIKIŞ YAPMA ---
 // --------------------------------------------------------
-window.addEventListener('DOMContentLoaded', () => {
-    const activeUser = JSON.parse(localStorage.getItem('active_user'));
-    
-    if (activeUser) {
-        const loginBtn = document.getElementById('mainLoginBtn');
-        if (loginBtn) loginBtn.style.display = 'none'; 
+window.addEventListener("DOMContentLoaded", () => {
+    const activeUser = JSON.parse(localStorage.getItem("active_user"));
 
-        const userInfoContainer = document.querySelector('.user-info');
+    if (activeUser) {
+        const loginBtn = document.getElementById("mainLoginBtn");
+        if (loginBtn) loginBtn.style.display = "none";
+
+        const userInfoContainer = document.querySelector(".user-info");
         if (userInfoContainer) {
             userInfoContainer.innerHTML = `
                 <strong>${activeUser.name}</strong>
@@ -546,213 +690,18 @@ window.addEventListener('DOMContentLoaded', () => {
             `;
         }
 
-        const headerProfileCircle = document.getElementById('profileBtn');
+        const headerProfileCircle = document.getElementById("profileBtn");
         if (headerProfileCircle && activeUser.avatar) {
             headerProfileCircle.innerHTML = `<img src="${activeUser.avatar}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`;
         }
     }
 });
 
-const logoutBtn = document.getElementById('logoutBtn');
+const logoutBtn = document.getElementById("logoutBtn");
 if (logoutBtn) {
-    logoutBtn.addEventListener('click', () => {
-        localStorage.removeItem('active_user');
+    logoutBtn.addEventListener("click", () => {
+        localStorage.removeItem("active_user");
         alert("Çıkış yapıldı.");
         window.location.reload();
- // --------------------------------------------------------
-// --- EŞ ZAMANLI (REAL-TIME) ÖNERİ VE KLİNİK ANALİZ MOTORU ---
-// --------------------------------------------------------
-document.addEventListener("DOMContentLoaded", () => {
-    const updateAgeInput = document.getElementById('updateAge');
-    const updateMissingTeeth = document.getElementById('updateMissingTeeth');
-    const updateChronicSel = document.getElementById('updateChronicDiseaseSelect');
-    const updateChronicDet = document.getElementById('updateChronicDiseaseDetail');
-    const updateSmoking = document.getElementById('updateSmoking');
-
-    // Anlık analiz üreten fonksiyon
-    function generateLiveRecommendation() {
-        const age = updateAgeInput ? updateAgeInput.value : "";
-        const missing = updateMissingTeeth ? updateMissingTeeth.value : "Belirtilmedi";
-        const chronicSel = updateChronicSel ? updateChronicSel.value : "Belirtilmedi";
-        const chronicDet = updateChronicDet ? updateChronicDet.value : "";
-        const smoking = updateSmoking ? updateSmoking.value : "Belirtilmedi";
-
-        let notes = [];
-
-        // Yaş kontrolü
-        if (age !== "" && parseInt(age) < 18) {
-            notes.push("⚠️ **Yaş Uyarısı:** 18 yaşından küçük bireylerde çene kemiği gelişimi tamamlanmadığı için implant tedavisi genellikle önerilmez.");
-        }
-
-        // Eksik diş durumu
-        if (missing === "1-2 Diş") {
-            notes.push("🦷 **1-2 Diş Eksikliği:** Komşu dişlere zarar verilmeden uygulanacak tekli implant tedavisi en ideal ve kalıcı çözümdür.");
-        } else if (missing === "3 ve daha fazla" || missing === "Tam dişsizlik") {
-            notes.push("🦷 **Çoklu / Tam Dişsizlik:** All-on-4 / All-on-6 konseptleri veya implant destekli köprü sistemleri değerlendirilmelidir.");
-        }
-
-        // Sigara kullanımı
-        if (smoking === "Kullanıyorum") {
-            notes.push("🚬 **Sigara Kullanımı:** Nikotin, implantın çene kemiğine kaynama (osseointegrasyon) başarısını düşürebilir ve iyileşme süresini uzatabilir.");
-        }
-
-        // Kronik rahatsızlık
-        if (chronicSel === "Var") {
-            let detailText = chronicDet.trim() !== "" ? ` (${chronicDet})` : "";
-            notes.push(`🩺 **Kronik Rahatsızlık${detailText}:** Sistemik durumun kontrol altında olması ve hekim onaylı planlama yapılması operasyon başarısı için kritik öneme sahiptir.`);
-        }
-
-        // Eğer hiçbir özel veri girilmemişse varsayılan mesaj
-        if (notes.length === 0) {
-            return "Merhaba! Ben diş sağlığı yapay zeka asistanınızım. Profil ayarlarından sağlık ve diş durumunuzu güncelledikçe size özel analizler burada anlık olarak görünecektir.";
-        }
-
-        return "🤖 **Anlık Yapay Zeka Klinik Ön Analizi:**\n\n" + notes.join("\n\n");
-    }
-
-    // Sağ taraftaki yapay zeka paneline (chatHistory içine) anlık öneriyi yansıtan fonksiyon
-    function updateRightPanelLiveAI() {
-        // Sağ paneldeki ilk AI mesaj kutusunu bul veya yoksa oluştur
-        let aiMessageEl = document.querySelector('#chatHistory .ai-message');
-        const recommendationHtml = generateLiveRecommendation().replace(/\n/g, '<br>');
-
-        if (aiMessageEl) {
-            aiMessageEl.innerHTML = recommendationHtml;
-        } else {
-            const chatHistoryContainer = document.getElementById('chatHistory');
-            if (chatHistoryContainer) {
-                const newMsgDiv = document.createElement('div');
-                newMsgDiv.className = 'message ai-message';
-                newMsgDiv.innerHTML = recommendationHtml;
-                chatHistoryContainer.appendChild(newMsgDiv);
-            }
-        }
-    }
-
-    // Form elemanlarında herhangi bir değişiklik olduğunda (input veya change) anında tetikle
-    const monitoredElements = [updateAgeInput, updateMissingTeeth, updateChronicSel, updateChronicDet, updateSmoking];
-    monitoredElements.forEach(element => {
-        if (element) {
-            element.addEventListener('input', updateRightPanelLiveAI);
-            element.addEventListener('change', updateRightPanelLiveAI);
-        }
-    });
-});
     });
 }
-function applyLanguage(lang) {
-    const dict = translations[lang] || translations.tr;
-    localStorage.setItem("siteLang", lang);
-    document.documentElement.lang = lang;
-
-    const langLabel = document.getElementById("currentLangLabel");
-    if (langLabel) {
-        langLabel.textContent = lang.toUpperCase();
-    }
-
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key] !== undefined) {
-            el.textContent = dict[key];
-        }
-    });
-}
-window.applyLanguage = applyLanguage;
-
-document.addEventListener("DOMContentLoaded", () => {
-    const savedLang = localStorage.getItem("siteLang") || "tr";
-    applyLanguage(savedLang);
-
-    const langToggleBtn = document.getElementById("langToggleBtn");
-    if (langToggleBtn) {
-        langToggleBtn.addEventListener("click", () => {
-            const currentLang = localStorage.getItem("siteLang") || "tr";
-            const nextLang = currentLang === "tr" ? "en" : "tr";
-            applyLanguage(nextLang);
-        });
-    }
-
-    const eduModal = document.getElementById("educationModal");
-    const openEduBtn = document.getElementById("openEducationBtn");
-    const closeEduBtn = document.getElementById("closeEducationModal");
-
-    const closeEducationView = () => {
-        if (!eduModal) return;
-        eduModal.classList.remove("is-open");
-        eduModal.style.display = "none";
-        document.body.style.overflow = "";
-    };
-
-    if (openEduBtn && eduModal) {
-        openEduBtn.addEventListener("click", (e) => {
-            e.preventDefault();
-            eduModal.classList.add("is-open");
-            eduModal.style.display = "flex";
-            document.body.style.overflow = "hidden";
-        });
-    }
-
-    if (closeEduBtn && eduModal) {
-        closeEduBtn.addEventListener("click", closeEducationView);
-    }
-
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && eduModal && eduModal.classList.contains("is-open")) {
-            closeEducationView();
-        }
-    });
-});
-document.addEventListener("DOMContentLoaded", () => {
-    const eduModal = document.getElementById("educationModal");
-    const openEduBtn = document.getElementById("openEducationBtn");
-    const closeEduBtn = document.getElementById("closeEducationModal");
-    const langToggleBtn = document.getElementById("langToggleBtn");
-
-    function closeEduModal() {
-        if (!eduModal) return;
-        eduModal.classList.remove("active", "is-open");
-        eduModal.style.display = "none";
-        document.body.style.overflow = "";
-    }
-
-    function openEduModal() {
-        if (!eduModal) return;
-        eduModal.classList.add("active", "is-open");
-        eduModal.style.display = "flex";
-        document.body.style.overflow = "hidden";
-    }
-
-    if (openEduBtn) {
-        openEduBtn.addEventListener("click", (e) => {
-            e.preventDefault();
-            openEduModal();
-        });
-    }
-
-    if (closeEduBtn) {
-        closeEduBtn.addEventListener("click", closeEduModal);
-    }
-
-    if (eduModal) {
-        eduModal.addEventListener("click", (e) => {
-            if (e.target === eduModal) closeEduModal();
-        });
-    }
-
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeEduModal();
-    });
-
-    if (langToggleBtn) {
-        langToggleBtn.addEventListener("click", () => {
-            const nextLang = (localStorage.getItem("siteLang") || "tr") === "tr" ? "en" : "tr";
-            if (typeof window.applyLanguage === "function") {
-                window.applyLanguage(nextLang);
-            } else {
-                localStorage.setItem("siteLang", nextLang);
-                const label = document.getElementById("currentLangLabel");
-                if (label) label.textContent = nextLang.toUpperCase();
-            }
-        });
-    }
-});

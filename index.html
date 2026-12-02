@@ -1,779 +1,418 @@
 <!DOCTYPE html>
-
 <html lang="tr">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>İmplant Bilgi Platformu</title>
-
 <link rel="stylesheet" href="style.css">
-
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
+<style>
+.edu-fullscreen-modal {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    max-width: 100vw;
+    max-height: 100vh;
+    z-index: 99999;
+    padding: 0;
+    margin: 0;
+}
+.edu-fullscreen-box {
+    width: 100vw;
+    height: 100vh;
+    max-width: 100vw;
+    max-height: 100vh;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--card-bg, #ffffff);
+}
+.edu-fullscreen-body {
+    flex: 1 1 auto;
+    max-height: none;
+    overflow-y: auto;
+    padding: 24px 32px;
+}
+.edu-intro-text {
+    margin-bottom: 18px;
+    color: var(--text-muted, #64748b);
+    font-size: 14px;
+}
+.edu-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-color, #e2e8f0);
+}
+.edu-tab-btn {
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color, #cbd5e1);
+    background: transparent;
+    color: var(--text-color, #334155);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.edu-tab-btn:hover {
+    border-color: var(--primary-color, #10b981);
+    color: var(--primary-color, #10b981);
+}
+.edu-tab-btn.active {
+    background: var(--primary-color, #10b981);
+    color: #ffffff;
+    border-color: var(--primary-color, #10b981);
+}
+.edu-tab-panel {
+    display: none;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 16px;
+}
+.edu-tab-panel.active {
+    display: grid;
+}
+</style>
 </head>
-
 <body>
 
-
-
 <!-- Üst Menü -->
-
 <header class="header">
-
 <div class="header-left">
-
-<button class="hamburger-btn" id="menuToggle">
-
+<button type="button" class="hamburger-btn" id="menuToggle">
 <span></span>
-
 <span></span>
-
 <span></span>
-
 </button>
 
 <button type="button" id="openEducationBtn" class="edu-floating-btn">
-
 <i class="fa-solid fa-graduation-cap"></i>
-
 <span data-i18n="educationCards">Eğitim Kartları</span>
-
 </button>
-
 
 <div class="profile-container">
-
 <div class="profile-circle" id="profileBtn">
-
 <i class="fa-solid fa-user"></i>
-
 </div>
-
 <div class="profile-dropdown" id="profileDropdown">
-
 <div class="user-info">
-
-<strong>Kullanıcı Adı</strong>
-
+<strong data-i18n="defaultUserName">Kullanıcı Adı</strong>
 <span>email@universite.edu.tr</span>
-
 </div>
-
 <hr>
-
 <ul>
-
-<li id="openProfileSettingsFromDropdown"><i class="fa-solid fa-gear"></i> Hesap Ayarları</li>
-
-<li><i class="fa-solid fa-circle-question"></i> Yardım</li>
-
+<li id="openProfileSettingsFromDropdown"><i class="fa-solid fa-gear"></i> <span data-i18n="accountSettings">Hesap Ayarları</span></li>
+<li><i class="fa-solid fa-circle-question"></i> <span data-i18n="helpText">Yardım</span></li>
 </ul>
-
 </div>
-
 </div>
-
 </div>
-
-
-
-</div>
-
-<div class="profile-dropdown" id="profileDropdown">
-
-<div class="user-info">
-
-<strong>Kullanıcı Adı</strong>
-
-<span>email@universite.edu.tr</span>
-
-</div>
-
-<hr>
-
-<ul>
-
-<li id="openProfileSettingsFromDropdown"><i class="fa-solid fa-gear"></i> Hesap Ayarları</li>
-
-<li><i class="fa-solid fa-circle-question"></i> Yardım</li>
-
-</ul>
-
-</div>
-
-</div>
-
-</div>
-
 
 <div class="header-center">
-
 <div class="search-wrapper">
-
 <i class="fa-solid fa-magnifying-glass search-icon"></i>
-
 <input type="text" placeholder="Platformda bilgi ara...">
-
 </div>
-
 </div>
-
-
 
 <div class="header-right">
-
 <button type="button" id="langToggleBtn" class="lang-switch-btn" title="Dil Değiştir / Switch Language">
-
 <i class="fa-solid fa-globe"></i>
-
 <span id="currentLangLabel">TR</span>
-
 </button>
-
-<button class="login-btn" onclick="window.location.href='login.html'" id="mainLoginBtn">
-
-<i class="fa-solid fa-right-to-bracket"></i> Giriş Yap
-
+<button type="button" class="login-btn" onclick="window.location.href='login.html'" id="mainLoginBtn">
+<i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="loginBtn">Giriş Yap</span>
 </button>
-
 </div>
-
 </header>
 
-
-
 <!-- Ana Gövde -->
-
 <div class="main-container">
 
-
 <!-- Sol Yan Menü (Ayarlar) -->
-
 <aside class="settings-sidebar" id="sidebar">
-
-<h2><i class="fa-solid fa-sliders"></i> Ayarlar</h2>
-
+<h2><i class="fa-solid fa-sliders"></i> <span data-i18n="settingsTitle">Ayarlar</span></h2>
 <ul>
-
-<li id="openProfileSettings"><i class="fa-solid fa-id-card"></i> Profil Ayarları</li>
-
+<li id="openProfileSettings"><i class="fa-solid fa-id-card"></i> <span data-i18n="profileSettings">Profil Ayarları</span></li>
 <li>
-
-<i class="fa-solid fa-palette"></i> Tema Seçenekleri
-
+<i class="fa-solid fa-palette"></i> <span data-i18n="themeOptions">Tema Seçenekleri</span>
 <ul class="theme-options">
-
-<li id="lightModeBtn"><i class="fa-regular fa-sun"></i> Açık Mod</li>
-
-<li id="darkModeBtn"><i class="fa-regular fa-moon"></i> Koyu Mod</li>
-
+<li id="lightModeBtn"><i class="fa-regular fa-sun"></i> <span data-i18n="lightMode">Açık Mod</span></li>
+<li id="darkModeBtn"><i class="fa-regular fa-moon"></i> <span data-i18n="darkMode">Koyu Mod</span></li>
 </ul>
-
 </li>
-
-<!-- GİZLİLİK BUTONU BURADA -->
-
-<li id="openPrivacyBtn"><i class="fa-solid fa-shield-halved"></i> Gizlilik ve Veri Kontrolü</li>
-
-<li id="logoutBtn"><i class="fa-solid fa-power-off"></i> Çıkış Yap</li>
-
+<li id="openPrivacyBtn"><i class="fa-solid fa-shield-halved"></i> <span data-i18n="privacyControl">Gizlilik ve Veri Kontrolü</span></li>
+<li id="logoutBtn"><i class="fa-solid fa-power-off"></i> <span data-i18n="logoutBtn">Çıkış Yap</span></li>
 </ul>
-
 </aside>
-
-
 
 <!-- ORTA PANEL: Büyük 3D Diş & İmplant Modeli Alanı -->
-
 <main class="left-panel">
-
 <div class="center-3d-wrapper">
-
 <div class="center-3d-header">
-
 <div>
-
-<h3><i class="fa-solid fa-cube"></i> 3D Diş & İmplant İnceleme Alanı</h3>
-
-<span style="font-size: 13px; color: #64748b;">Modeli döndürmek, incelemek ve simülasyonu görmek için fare ile sürükleyin</span>
-
+<h3><i class="fa-solid fa-cube"></i> <span data-i18n="panel3dTitle">3D Diş & İmplant İnceleme Alanı</span></h3>
+<span style="font-size: 13px; color: #64748b;" data-i18n="panel3dSubtitle">Modeli döndürmek, incelemek ve simülasyonu görmek için fare ile sürükleyin</span>
 </div>
-
 </div>
-
-
 
 <!-- 3D Model Orta Panelde Tam Alan -->
-
 <div class="iframe-container">
-
 <iframe
-
 src="https://implant-wise-ai-dental-platform.vercel.app/"
-
 class="center-model-iframe"
-
 title="3D İmplant Modeli"
-
 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-
 allowfullscreen>
-
 </iframe>
-
 </div>
-
+</div>
 </main>
 
-
-
 <!-- Sağ Panel: Sadece Yapay Zeka Asistanı -->
-
 <aside class="right-panel" id="rightPanel">
-
 <div class="right-panel-header">
-
-<span><i class="fa-solid fa-robot"></i> Yapay Zeka Asistanı</span>
-
+<span><i class="fa-solid fa-robot"></i> <span data-i18n="aiAssistantTitle">Yapay Zeka Asistanı</span></span>
 <i class="fa-solid fa-arrow-right-to-bracket arrow-icon" id="togglePanelBtn"></i>
-
 </div>
-
 
 <div class="chat-history" id="chatHistory">
-
-<div class="message ai-message">
-
+<div class="message ai-message" data-i18n="aiWelcomeMsg">
 Merhaba! Ben diş sağlığı yapay zeka asistanınızım. İmplantlar hakkında ne öğrenmek istersiniz?
-
 </div>
-
 </div>
-
-
 
 <div class="ai-search-wrapper">
-
 <input type="text" placeholder="Yapay zekaya sorun..." id="aiInput">
-
-<button id="aiSendBtn"><i class="fa-solid fa-paper-plane"></i></button>
-
+<button type="button" id="aiSendBtn"><i class="fa-solid fa-paper-plane"></i></button>
 </div>
-
 </aside>
 
-
-
 </div>
-
-
 
 <!-- Profil Ayarları Modalı -->
-
 <div id="profileModal" class="modal-overlay">
-
 <div class="modal-content">
-
 <div class="modal-header">
-
-<h2>Profil Ayarları</h2>
-
-<button class="close-modal" id="closeProfileModal">&times;</button>
-
+<h2 data-i18n="profileModalTitle">Profil Ayarları</h2>
+<button type="button" class="close-modal" id="closeProfileModal">&times;</button>
 </div>
-
 <div class="modal-body">
 
-
 <div class="profile-avatar-upload">
-
 <div class="avatar-preview" id="avatarPreviewContainer">
-
 <i class="fa-solid fa-user" id="defaultAvatarIcon"></i>
-
 <img id="profileAvatarImg" src="" alt="Profil" style="display:none; width:100%; height:100%; border-radius:50%; object-fit:cover;">
-
 </div>
-
-<label for="avatarUpload" class="upload-btn">Fotoğraf Yükle</label>
-
+<label for="avatarUpload" class="upload-btn" data-i18n="uploadPhotoBtn">Fotoğraf Yükle</label>
 <input type="file" id="avatarUpload" accept="image/*" style="display: none;">
-
 </div>
-
-
 
 <form id="profileUpdateForm">
-
 <div class="input-group">
-
-<label>İsim Soyisim</label>
-
+<label data-i18n="labelName">İsim Soyisim</label>
 <input type="text" id="updateName" required>
-
 </div>
-
 <div class="input-group">
-
-<label>E-posta Adresi</label>
-
+<label data-i18n="labelEmail">E-posta Adresi</label>
 <input type="email" id="updateEmail" required>
-
 </div>
-
 <div class="input-group">
-
-<label>Mevcut Rol</label>
-
+<label data-i18n="labelRole">Mevcut Rol</label>
 <input type="text" id="updateRole" disabled>
-
 </div>
-
 <div class="input-group">
-
-<label>Yeni Şifre (İsteğe Bağlı)</label>
-
+<label data-i18n="labelNewPassword">Yeni Şifre (İsteğe Bağlı)</label>
 <input type="password" id="updatePassword" placeholder="Değiştirmek istemiyorsanız boş bırakın">
-
 </div>
-
-
 
 <div style="margin-top: 25px; margin-bottom: 15px;">
-
-<h3 style="color: var(--primary-color); border-bottom: 1px solid var(--border-color); padding-bottom: 8px; font-size: 15px;">Sağlık & Diş Durumunuz</h3>
-
+<h3 style="color: var(--primary-color); border-bottom: 1px solid var(--border-color); padding-bottom: 8px; font-size: 15px;" data-i18n="healthSectionTitle">Sağlık & Diş Durumunuz</h3>
 </div>
 
-
-
 <div class="input-group">
-
-<label>Yaşınız</label>
-
+<label data-i18n="labelAge">Yaşınız</label>
 <input type="number" id="updateAge" min="1" max="120" placeholder="Yaşınızı yazınız (Örn: 35)">
-
 </div>
 
-
-
 <div class="input-group">
-
-<label>Eksik dişiniz var mı?</label>
-
+<label data-i18n="labelMissingTeeth">Eksik dişiniz var mı?</label>
 <select id="updateMissingTeeth">
-
-<option value="Belirtilmedi">Seçmek İstemiyorum</option>
-
-<option value="Yok">Hayır, yok</option>
-
-<option value="1-2 Diş">1 veya 2 adet eksik</option>
-
-<option value="3 ve daha fazla">3 ve daha fazla eksik</option>
-
-<option value="Tam dişsizlik">Tam dişsizlik (Hiç dişim yok)</option>
-
+<option value="Belirtilmedi" data-i18n="optNotSpecified">Seçmek İstemiyorum</option>
+<option value="Yok" data-i18n="optMissingNone">Hayır, yok</option>
+<option value="1-2 Diş" data-i18n="optMissing1to2">1 veya 2 adet eksik</option>
+<option value="3 ve daha fazla" data-i18n="optMissing3Plus">3 ve daha fazla eksik</option>
+<option value="Tam dişsizlik" data-i18n="optMissingFull">Tam dişsizlik (Hiç dişim yok)</option>
 </select>
-
 </div>
-
-
 
 <div class="input-group">
-
-<label>Kronik bir rahatsızlığınız var mı?</label>
-
+<label data-i18n="labelChronicDisease">Kronik bir rahatsızlığınız var mı?</label>
 <select id="updateChronicDiseaseSelect">
-
-<option value="Belirtilmedi">Seçmek İstemiyorum</option>
-
-<option value="Yok">Hayır, yok</option>
-
-<option value="Var">Evet, var</option>
-
+<option value="Belirtilmedi" data-i18n="optNotSpecified">Seçmek İstemiyorum</option>
+<option value="Yok" data-i18n="optChronicNone">Hayır, yok</option>
+<option value="Var" data-i18n="optChronicYes">Evet, var</option>
 </select>
-
 </div>
-
-
 
 <div class="input-group" id="chronicDiseaseDetailGroup" style="display: none;">
-
-<label>Lütfen rahatsızlığınızı belirtiniz (Diyabet, Tansiyon vb.):</label>
-
+<label data-i18n="labelChronicDetail">Lütfen rahatsızlığınızı belirtiniz (Diyabet, Tansiyon vb.):</label>
 <input type="text" id="updateChronicDiseaseDetail" placeholder="Rahatsızlığınızı buraya yazınız">
-
 </div>
-
-
 
 <div class="input-group">
-
-<label>Sigara kullanıyor musunuz?</label>
-
+<label data-i18n="labelSmoking">Sigara kullanıyor musunuz?</label>
 <select id="updateSmoking">
-
-<option value="Belirtilmedi">Seçmek İstemiyorum</option>
-
-<option value="Kullanmıyorum">Kullanmıyorum</option>
-
-<option value="Kullanıyorum">Kullanıyorum</option>
-
+<option value="Belirtilmedi" data-i18n="optNotSpecified">Seçmek İstemiyorum</option>
+<option value="Kullanmıyorum" data-i18n="optSmokeNo">Kullanmıyorum</option>
+<option value="Kullanıyorum" data-i18n="optSmokeYes">Kullanıyorum</option>
 </select>
-
 </div>
 
-
-
-<button type="submit" class="submit-btn">Değişiklikleri Kaydet</button>
-
+<button type="submit" class="submit-btn" data-i18n="saveChangesBtn">Değişiklikleri Kaydet</button>
 </form>
-
+</div>
+</div>
 </div>
 
+<!-- EĞİTİM KARTLARI MODALI (TAM EKRAN & SEKMELİ) -->
+<div id="eduModal" class="modal-overlay edu-fullscreen-modal">
+    <div class="modal-content edu-fullscreen-box">
+        <div class="modal-header">
+            <h2><i class="fa-solid fa-layer-group"></i> <span data-i18n="eduModalTitle">İmplant Eğitim Kartları</span></h2>
+            <button type="button" class="close-modal" id="closeEduModal">&times;</button>
+        </div>
+        <div class="modal-body edu-fullscreen-body">
+            <p class="edu-intro-text" data-i18n="eduIntroNote">
+                Güncel 3D implant simülasyonundaki anatomik kategoriler, geometriler, bağlantı arayüzleri ve klinik sistemler için bilgilendirme kartlarıdır.
+            </p>
+
+            <div class="edu-tabs" role="tablist">
+                <button type="button" class="edu-tab-btn active" data-tab="eduTab0" data-i18n="eduCat0Title">1. Anatomik & Yapısal Kategoriler (3 Kart)</button>
+                <button type="button" class="edu-tab-btn" data-tab="eduTab1" data-i18n="eduCat1Title">2. 3D İmplant Geometrileri (5 Form)</button>
+                <button type="button" class="edu-tab-btn" data-tab="eduTab2" data-i18n="eduCat2Title">3. Parça Sayısı, Bağlantı Arayüzü ve Klinik Sistem (3 Kart)</button>
+            </div>
+
+            <!-- Sekme 0: Anatomik & Yapısal Kategoriler -->
+            <div id="eduTab0" class="edu-tab-panel active">
+                <div class="edu-card">
+                    <span class="edu-badge" data-i18n="eduCat0Badge">2026 Standart</span>
+                    <h4 data-i18n="c0_t1">1. Kemik İçi (Endosteal) Sistemler</h4>
+                    <p data-i18n="c0_d1">Çene kemiği içine yerleştirilen standart ve modern implant sistemleridir; yeterli kemik hacminde temel rehabilitasyon seçeneğidir.</p>
+                    <small><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c0_u1">Tek diş, parsiyel veya total diş eksikliklerinde yeterli alveoler kemik genişliği ve yüksekliği bulunan vakalarda değerlendirilir.</span></small>
+                </div>
+                <div class="edu-card">
+                    <span class="edu-badge" data-i18n="eduCat0Badge2">CAD/CAM & Niş</span>
+                    <h4 data-i18n="c0_t2">2. Çene Üstü & Özel Kafes Sistemler</h4>
+                    <p data-i18n="c0_d2">Kemik içi yerleştirmenin sınırlı olduğu durumlarda kemik yüzeyi veya özel anatomik planlamalarla desteklenen kafes/kişiye özel sistemlerdir.</p>
+                    <small><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c0_u2">İleri kemik rezorpsiyonu, travma veya rekonstrüksiyon gerektiren seçili anatomik vakalarda hekim değerlendirmesiyle ele alınır.</span></small>
+                </div>
+                <div class="edu-card">
+                    <span class="edu-badge" data-i18n="eduCat0Badge3">Greftsiz All-on-X</span>
+                    <h4 data-i18n="c0_t3">3. Maksiller & Ekstra-Alveoler Sistemler</h4>
+                    <p data-i18n="c0_d3">Üst çene arka bölgede kemik kaybı veya sinüs komşuluğu olan vakalarda alternatif anatomik tutunma noktalarına yönelen yaklaşımlardır.</p>
+                    <small><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c0_u3">İleri maksiller kemik kaybı ve sinüs pnömatizasyonu bulunan tam veya geniş dişsizlik vakalarında değerlendirilir.</span></small>
+                </div>
+            </div>
+
+            <!-- Sekme 1: 3D İmplant Geometrileri -->
+            <div id="eduTab1" class="edu-tab-panel">
+                <div class="edu-card">
+                    <span class="edu-badge" data-i18n="eduCat1Badge">3D Geometri</span>
+                    <h4 data-i18n="c1_t1">Kök Formlu Konik (Tapered) İmplant</h4>
+                    <p data-i18n="c1_d1">Apikale doğru daralan gövde yapısıyla yüksek primer stabilite ve kök anatomisine uyum sunan tasarımdır.</p>
+                    <small><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c1_u1">Çekim sonrası soketlere veya immediat yükleme planlanan uygun kemik yataklarında tercih edilir.</span></small>
+                </div>
+                <div class="edu-card">
+                    <span class="edu-badge" data-i18n="eduCat1Badge">3D Geometri</span>
+                    <h4 data-i18n="c1_t2">Paralel Duvarlı Silindirik İmplant</h4>
+                    <p data-i18n="c1_d2">Boydan uca paralel duvar formu ile yoğun kemikte dengeli yük aktarımı ve stres dağılımı sağlayan klasik geometridir.</p>
+                    <small><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c1_u2">D1-D2 yoğun kortikal kemik yapısına sahip, yeterli yüksekliğe sahip bölgelerde değerlendirilir.</span></small>
+                </div>
+                <div class="edu-card">
+                    <span class="edu-badge" data-i18n="eduCat1Badge">3D Geometri</span>
+                    <h4 data-i18n="c1_t3">Hibrit Gövdeli (Silindirik Boyun + Konik Apeks)</h4>
+                    <p data-i18n="c1_d3">Boyun bölgesinde düşük stres dağılımı, apikal bölgede yüksek mekanik tutunma hedefleyen hibrit formdur.</p>
+                    <small><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c1_u3">Farklı kemik yoğunluklarının bir arada görüldüğü bölgesel diş eksikliklerinde kullanılır.</span></small>
+                </div>
+                <div class="edu-card">
+                    <span class="edu-badge" data-i18n="eduCat1Badge">3D Geometri</span>
+                    <h4 data-i18n="c1_t4">Trabeküler Gözenekli / Yivsiz (Press-Fit & Ceramic)</h4>
+                    <p data-i18n="c1_d4">Gözenekli yüzey mimarisi veya metalsiz seramik/zirkonya yaklaşımıyla doku ve kemik uyumunu hedefleyen seçenektir.</p>
+                    <small><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c1_u4">Estetik öncelikli bölgelerde veya metal hassasiyeti/seramik tercih edilen seçili vakalarda incelenir.</span></small>
+                </div>
+                <div class="edu-card">
+                    <span class="edu-badge" data-i18n="eduCat1Badge">3D Geometri</span>
+                    <h4 data-i18n="c1_t5">Kısa (&lt; 6 mm) ve Mini (&lt; 3.0 mm) İmplantlar</h4>
+                    <p data-i18n="c1_d5">Dikey kemik yüksekliğinin kısıtlı olduğu durumlarda kısa gövde, dar kretlerde ise ince çap sunan çözümlerdir.</p>
+                    <small><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c1_u5">Sinüs/sinir yakınlığı veya kemik rezorpsiyonu nedeniyle dikey mesafenin azaldığı ya da dar aralıklı vakalarda kullanılır.</span></small>
+                </div>
+            </div>
+
+            <!-- Sekme 2: Parça Sayısı, Bağlantı Arayüzü ve Klinik Sistem -->
+            <div id="eduTab2" class="edu-tab-panel">
+                <div class="edu-card">
+                    <span class="edu-badge" data-i18n="eduCat2Badge">Parça Yapısı</span>
+                    <h4 data-i18n="c2_t1">Tek Parça (Monoblok) ve İki Parçalı (Modüler)</h4>
+                    <p data-i18n="c2_d1">Monoblok sistemlerde gövde ve abutment tek parça iken modüler sistemlerde protez açısı ve restorasyon seçimi esnektir.</p>
+                    <small><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c2_u1">Dar alanlarda tek parça, açılı veya sonradan protez değişimi planlanan vakalarda iki parçalı yapı değerlendirilir.</span></small>
+                </div>
+                <div class="edu-card">
+                    <span class="edu-badge" data-i18n="eduCat2Badge2">Bağlantı Arayüzü</span>
+                    <h4 data-i18n="c2_t2">Internal Hex, External Hex ve Morse Taper</h4>
+                    <p data-i18n="c2_d2">İmplant ile üst yapı arasındaki mekanik kilitlenme ve sızdırmazlık geometrisini belirleyen bağlantı arayüzleridir.</p>
+                    <small><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c2_u2">Protetik restorasyonun stabilitesi, mikro-hareket kontrolü ve doku uyumuna göre hekim tarafından seçilir.</span></small>
+                </div>
+                <div class="edu-card">
+                    <span class="edu-badge" data-i18n="eduCat2Badge3">Klinik Sistem</span>
+                    <h4 data-i18n="c2_t3">Straumann BLX / BLT Roxolid® SLActive®</h4>
+                    <p data-i18n="c2_d3">Yüksek mekanik dayanımlı titanyum-zirkonyum alaşımı (Roxolid) ve hidrofilik yüzey teknolojisi (SLActive) ile öne çıkan klinik sistem örneğidir.</p>
+                    <small><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c2_u3">İmmediat yükleme, dar çaplı implant ihtiyacı veya hızlandırılmış osseointegrasyon hedeflenen uygun vakalarda planlanır.</span></small>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
-
-</div>
-
-
-
-<!-- EĞİTİM KARTLARI MODALI (TAM SAYFA) -->
-
-<div id="educationModal" class="modal-overlay edu-fullscreen-overlay">
-
-<div class="modal-content edu-fullscreen-box">
-
-<div class="modal-header">
-
-<h2><i class="fa-solid fa-graduation-cap"></i> <span data-i18n="eduModalTitle">İmplant Eğitim Kartları</span></h2>
-
-<button type="button" class="close-modal" id="closeEducationModal">&times;</button>
-
-</div>
-
-<div class="modal-body edu-fullscreen-body">
-
-<p class="edu-intro-note" data-i18n="eduIntroNote">
-
-İmplant formları ve kullanıldığı klinik/anatomik durumlar hakkında bilgilendirme kartlarıdır; kesin planlama diş hekimi değerlendirmesiyle yapılır.
-
-</p>
-
-<!-- KATEGORİ 0: Temel İmplant Bilgileri (4 Kart) -->
-
-<h3 class="edu-category-title" data-i18n="eduCat0Title">Temel İmplant Bilgileri (4 Kart)</h3>
-
-<div class="edu-cards-grid">
-
-<div class="edu-card">
-
-<span class="edu-badge" data-i18n="eduCat0Badge">Temel Bilgi</span>
-
-<h4 data-i18n="c0_t1">İmplant Nedir?</h4>
-
-<p data-i18n="c0_d1">Eksik diş kökünün yerini alan, biyouyumlu (genellikle titanyum veya zirkonyum) yapay diş köküdür; doğal diş görünümü ve çiğneme fonksiyonuna destek sağlar.</p>
-
-<div class="edu-indication"><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c0_u1">Çürük, travma, periodontal hastalık veya diş gelişim eksikliğine bağlı tek diş, çoklu diş ya da tam dişsizlik durumlarında değerlendirilir.</span></div>
-
-</div>
-
-<div class="edu-card">
-
-<span class="edu-badge" data-i18n="eduCat0Badge">Temel Bilgi</span>
-
-<h4 data-i18n="c0_t2">Tedavi Süreci ve Aşamaları</h4>
-
-<p data-i18n="c0_d2">Klinik muayene ve radyolojik/3D değerlendirme sonrası implant yerleştirilir, kemikle kaynaşma (osseointegrasyon) süreci beklenir ve üst yapı protez tamamlanır.</p>
-
-<div class="edu-indication"><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c0_u2">Tedavi planı; eksik diş sayısı, çene kemiği durumu ve sistemik sağlık bulgularına göre hekim tarafından aşamalandırılır.</span></div>
-
-</div>
-
-<div class="edu-card">
-
-<span class="edu-badge" data-i18n="eduCat0Badge">Temel Bilgi</span>
-
-<h4 data-i18n="c0_t3">Kemik Yapısı ve Uygunluk</h4>
-
-<p data-i18n="c0_d3">Çene kemiğinin genişliği, yüksekliği ve yoğunluğu implant planlamasında önemlidir; yetersiz kemik hacminde ek cerrahi yaklaşımlar değerlendirilebilir.</p>
-
-<div class="edu-indication"><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c0_u3">Diş çekimi sonrası kemik rezorpsiyonu, kontrolsüz diyabet veya sigara kullanımı gibi durumlarda risk ve uygunluk hekimce ayrıca incelenir.</span></div>
-
-</div>
-
-<div class="edu-card">
-
-<span class="edu-badge" data-i18n="eduCat0Badge">Temel Bilgi</span>
-
-<h4 data-i18n="c0_t4">Günlük Bakım ve Uzun Ömür</h4>
-
-<p data-i18n="c0_d4">Düzenli diş fırçalama, arayüz temizliği ve hekim kontrolleri çevre dokuların sağlığını koruyarak implantın uzun süreli kullanımını destekler.</p>
-
-<div class="edu-indication"><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c0_u4">Peri-implant mukozit ve peri-implantitis gibi doku iltihaplarının önlenmesi için düzenli ağız hijyeni ve kontrol muayeneleri kritik önem taşır.</span></div>
-
-</div>
-
-</div>
-
-<!-- KATEGORİ 1: 1. Kemik İçi (Endosteal) (6 Form) -->
-
-<h3 class="edu-category-title" data-i18n="eduCat1Title">1. Kemik İçi (Endosteal) (6 Form)</h3>
-
-<div class="edu-cards-grid">
-
-<div class="edu-card">
-
-<span class="edu-badge" data-i18n="eduCat1Badge">1. Kemik İçi (Endosteal)</span>
-
-<h4 data-i18n="c1_t1">Silindirik (Paralel Duvarlı) Vidalı İmplant</h4>
-
-<p data-i18n="c1_d1">Boydan uca paralel vida formuna sahip, uygun kemik genişliği ve yüksekliğinde dengeli tutunma sağlayan yaygın implant formudur.</p>
-
-<div class="edu-indication"><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c1_u1">Çürük, travma veya periodontal nedenlerle oluşan tek ya da çoklu diş eksikliklerinde, kemik kalınlığının yeterli olduğu vakalarda değerlendirilir.</span></div>
-
-</div>
-
-<div class="edu-card">
-
-<span class="edu-badge" data-i18n="eduCat1Badge">1. Kemik İçi (Endosteal)</span>
-
-<h4 data-i18n="c1_t2">Konik (Kök Formlu) İmplant</h4>
-
-<p data-i18n="c1_d2">Doğal diş köküne benzer şekilde apikale doğru daralan, kök anatomisine uyum ve kademeli sıkışma sunan formdur.</p>
-
-<div class="edu-indication"><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c1_u2">Çekim sonrası soketlere veya komşu kök eğimlerinin ya da anatomik girintilerin bulunduğu diş eksikliklerinde tercih edilir.</span></div>
-
-</div>
-
-<div class="edu-card">
-
-<span class="edu-badge" data-i18n="eduCat1Badge">1. Kemik İçi (Endosteal)</span>
-
-<h4 data-i18n="c1_t3">Hibrit Gövdeli İmplant</h4>
-
-<p data-i18n="c1_d3">Üst kısmı silindirik, alt kısmı konik geometrili yapısıyla farklı kemik bölgelerinde esnek yerleşim sağlayan formdur.</p>
-
-<div class="edu-indication"><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c1_u3">Kemik yoğunluğunun bölgeden bölgeye değiştiği (kortikal ve trabeküler yapının farklılaştığı) kısmi diş eksikliklerinde kullanılır.</span></div>
-
-</div>
-
-<div class="edu-card">
-
-<span class="edu-badge" data-i18n="eduCat1Badge">1. Kemik İçi (Endosteal)</span>
-
-<h4 data-i18n="c1_t4">Vidasız Silindirik (Press-Fit) İmplant</h4>
-
-<p data-i18n="c1_d4">Vida yivi bulunmayan, kemik yuvasına uyum ve sürtünme ile yerleşen implant yaklaşımıdır.</p>
-
-<div class="edu-indication"><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c1_u4">Uygun kemik yatağına sahip seçili diş eksikliklerinde mekanik uyum hedefiyle planlanır.</span></div>
-
-</div>
-
-<div class="edu-card">
-
-<span class="edu-badge" data-i18n="eduCat1Badge">1. Kemik İçi (Endosteal)</span>
-
-<h4 data-i18n="c1_t5">Blade (Bıçak / Plaka) İmplant</h4>
-
-<p data-i18n="c1_d5">Dar çene kretleri için kemik dokusuna yerleştirilen yassı plaka formundaki gövde yapısıdır.</p>
-
-<div class="edu-indication"><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c1_u5">Yatay yönde daralmış (ince) çene kemiği nedeniyle standart silindirik implantın sığmadığı bölgesel diş eksikliklerinde değerlendirilir.</span></div>
-
-</div>
-
-<div class="edu-card">
-
-<span class="edu-badge" data-i18n="eduCat1Badge">1. Kemik İçi (Endosteal)</span>
-
-<h4 data-i18n="c1_t6">Kısa ve Mini İmplantlar</h4>
-
-<p data-i18n="c1_d6">Dikey kemik yüksekliğinin sınırlı olduğu durumlarda tercih edilen kısa gövdeli veya ince çaplı seçeneklerdir.</p>
-
-<div class="edu-indication"><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c1_u6">Kemik erimesine (rezorpsiyon) veya sinüs/sinir yakınlığına bağlı dikey kemik yüksekliği azalmış olgularda ya da dar aralıklı diş eksikliklerinde kullanılır.</span></div>
-
-</div>
-
-</div>
-
-<!-- KATEGORİ 2: 2. Özel Kafes, Plaka & Doku İçi (4 Form) -->
-
-<h3 class="edu-category-title" data-i18n="eduCat2Title">2. Özel Kafes, Plaka & Doku İçi (4 Form)</h3>
-
-<div class="edu-cards-grid">
-
-<div class="edu-card">
-
-<span class="edu-badge" data-i18n="eduCat2Badge">2. Özel Kafes, Plaka & Doku İçi</span>
-
-<h4 data-i18n="c2_t1">Subperiostal (Kafes / Kemik Üstü) Yapılar</h4>
-
-<p data-i18n="c2_d1">Kemik içine vidalanmak yerine kemik yüzeyinin üzerine, diş etinin altına oturan özel kafes/iskelet tasarımlardır.</p>
-
-<div class="edu-indication"><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c2_u1">İleri kemik kaybı bulunan ve kemik içi implant için yeterli kemik hacmi olmayan seçili parsiyel veya total dişsizlik durumlarında gündeme gelir.</span></div>
-
-</div>
-
-<div class="edu-card">
-
-<span class="edu-badge" data-i18n="eduCat2Badge">2. Özel Kafes, Plaka & Doku İçi</span>
-
-<h4 data-i18n="c2_t2">Kişiye Özel Plaka ve Kafes Sistemleri</h4>
-
-<p data-i18n="c2_d2">İleri kemik kayıplarında anatomiye uyumlu olarak planlanan plaka veya kafes destekli rekonstrüksiyon yaklaşımlarıdır.</p>
-
-<div class="edu-indication"><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c2_u2">Travma, tümör rezeksiyonu veya ileri alveoler kemik kaybı sonrası anatomik bütünlüğün desteklenmesi gereken vakalarda değerlendirilir.</span></div>
-
-</div>
-
-<div class="edu-card">
-
-<span class="edu-badge" data-i18n="eduCat2Badge">2. Özel Kafes, Plaka & Doku İçi</span>
-
-<h4 data-i18n="c2_t3">İntramukozal (Doku İçi) Tutucular</h4>
-
-<p data-i18n="c2_d3">Kemik yerine diş eti mukozasının içindeki sığ yuvalara tutunan, protez stabilitesini destekleyen doku içi yapılardır.</p>
-
-<div class="edu-indication"><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c2_u3">Kemik desteğinin sınırlı olduğu hareketli veya tam protez kullanıcılarında protez tutuculuğuna ek destek sağlamak amacıyla tanımlanır.</span></div>
-
-</div>
-
-<div class="edu-card">
-
-<span class="edu-badge" data-i18n="eduCat2Badge">2. Özel Kafes, Plaka & Doku İçi</span>
-
-<h4 data-i18n="c2_t4">Özel Formlu Destek Yapıları</h4>
-
-<p data-i18n="c2_d4">Standart silindirik/konik formların dışında, vakanın anatomik sınırlarına göre tanımlanan özel form seçenekleridir.</p>
-
-<div class="edu-indication"><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c2_u4">Standart implant formlarının yerleşimine elverişli olmayan, kişiye özel anatomik sapmaların bulunduğu diş eksikliklerinde incelenir.</span></div>
-
-</div>
-
-</div>
-
-<!-- KATEGORİ 3: 3. İleri Anatomik Tutunma (3 Form) -->
-
-<h3 class="edu-category-title" data-i18n="eduCat3Title">3. İleri Anatomik Tutunma (3 Form)</h3>
-
-<div class="edu-cards-grid">
-
-<div class="edu-card">
-
-<span class="edu-badge" data-i18n="eduCat3Badge">3. İleri Anatomik Tutunma</span>
-
-<h4 data-i18n="c3_t1">Zigomatik Yaklaşımlar</h4>
-
-<p data-i18n="c3_d1">Üst çenede ileri kemik kaybı bulunan durumlarda tutunmanın elmacık kemiğinden (zigoma) sağlandığı ileri anatomik planlamalardır.</p>
-
-<div class="edu-indication"><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c3_u1">Üst çenede şiddetli kemik erimesi (maksiller atrofi) veya geniş sinüs pnömatizasyonu nedeniyle klasik implantların uygulanamadığı ileri dişsizlik vakalarında değerlendirilir.</span></div>
-
-</div>
-
-<div class="edu-card">
-
-<span class="edu-badge" data-i18n="eduCat3Badge">3. İleri Anatomik Tutunma</span>
-
-<h4 data-i18n="c3_t2">Pterigoid / Tuber Bölgesi Yaklaşımları</h4>
-
-<p data-i18n="c3_d2">Üst çene arka bölgesinde kemik yüksekliği yetersiz olduğunda pterigoid veya maksiller tüber bölgesinden destek alan yaklaşımlardır.</p>
-
-<div class="edu-indication"><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c3_u2">Üst çene arka bölgede ileri kemik kaybı ve sinüs sarkması bulunan diş eksikliklerinde alternatif arka destek sağlamak için planlanır.</span></div>
-
-</div>
-
-<div class="edu-card">
-
-<span class="edu-badge" data-i18n="eduCat3Badge">3. İleri Anatomik Tutunma</span>
-
-<h4 data-i18n="c3_t3">Transosteal / İleri Kemik Ankrajı</h4>
-
-<p data-i18n="c3_d3">İleri düzeyde kemik rezorpsiyonu olan özel olgularda alternatif anatomik tutunma noktalarını değerlendiren ileri yaklaşımlardır.</p>
-
-<div class="edu-indication"><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c3_u3">Ağır kemik kaybı veya önceki cerrahi ya da patolojik süreçlere bağlı ileri doku kayıplarında özel multidisipliner değerlendirmeyle ele alınır.</span></div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-
 
 <!-- GİZLİLİK VE VERİ KONTROL MODALI -->
-
 <div id="privacyModal" class="modal-overlay">
-
 <div class="modal-content" style="width: 550px;">
-
 <div class="modal-header">
-
 <h2><i class="fa-solid fa-shield-halved"></i> Gizlilik ve Veri Kontrolü</h2>
-
-<button class="close-modal" id="closePrivacyModal">&times;</button>
-
+<button type="button" class="close-modal" id="closePrivacyModal">&times;</button>
 </div>
-
 
 <div class="modal-body" style="max-height: 65vh; overflow-y: auto; font-size: 14px; line-height: 1.6; color: var(--text-dark);">
 
-
 <h3 style="color: var(--primary-color); margin-top: 0;">1. KVKK ve Veri İşleme Politikası</h3>
-
 <p>İmplant Bilgi Platformu; yaşınız, eksik diş durumunuz ve kronik rahatsızlıklarınız gibi sağlık verilerinizi size yapay zeka destekli, kişiselleştirilmiş doğru bilgiler sunmak amacıyla talep eder. Verileriniz tamamen <strong>cihazınızın yerel hafızasında (Local Storage)</strong> şifrelenerek tutulur ve asla üçüncü şahıslara veya dış sunuculara satılmaz.</p>
 
-
 <h3 style="color: var(--primary-color);">2. Yapay Zeka (Gemini) Gizliliği</h3>
-
 <p>Sağ paneldeki yapay zeka asistanına ilettiğiniz mesajlar anlık olarak işlenir. Mahremiyetiniz için sisteme T.C. kimlik numarası veya iletişim bilgisi gibi hassas veriler girmemeniz tavsiye edilir. Asistanla olan konuşmalarınızı dilediğiniz an aşağıdan kalıcı olarak temizleyebilirsiniz.</p>
 
-
-
 <h3 style="color: var(--primary-color);">3. Unutulma Hakkı</h3>
-
 <p>Platformumuz "Unutulma Hakkı"na saygı duyar. Aşağıdaki butonları kullanarak tüm verilerinizi, profilinizi ve sohbet geçmişinizi sistemden kalıcı olarak silebilirsiniz.</p>
-
 
 <hr style="border: none; border-top: 1px solid var(--border-color); margin: 25px 0;">
 
-
 <h3 style="color: var(--primary-color); margin-top: 0; text-align: center;">Veri Kontrol Merkezi</h3>
 
-
 <!-- KONTROL MERKEZİ BUTONLARI -->
-
-<button id="clearChatHistoryBtn" class="action-btn warning-btn">
-
+<button type="button" id="clearChatHistoryBtn" class="action-btn warning-btn">
 <i class="fa-solid fa-broom"></i> Yapay Zeka Sohbet Geçmişini Temizle
-
 </button>
 
-
-<button id="deleteAccountBtn" class="action-btn danger-btn">
-
+<button type="button" id="deleteAccountBtn" class="action-btn danger-btn">
 <i class="fa-solid fa-trash-can"></i> Hesabımı ve Tüm Verilerimi Sil
-
 </button>
 
-
-
 </div>
-
 </div>
-
 </div>
-
-
 
 <script src="script.js"></script>
-
 </body>
-
 </html>
