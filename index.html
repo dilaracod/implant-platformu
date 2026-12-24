@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>İmplant Bilgi Platformu</title>
+    <meta name="description" content="Dental implant sistemlerini etkileşimli 3D modeller ve hasta/klinik dilinde eğitim kartlarıyla inceleyin.">
+    <meta name="theme-color" content="#F2F4F4">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A131B'/%3E%3Cpath d='M12 9h8l-1.5 15a2.5 2.5 0 0 1-5 0z' fill='%23B2335E'/%3E%3C/svg%3E">
+    <script>
+        try {
+            if (localStorage.getItem("siteTheme") === "dark") document.documentElement.setAttribute("data-theme", "dark");
+        } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="skip-link" href="#simulation-section" data-i18n="skipLink">Ana içeriğe geç</a>
+
+    <header class="site-header" id="siteHeader">
+        <div class="container header-inner">
+            <a href="#top" class="brand" aria-label="İmplant Bilgi Platformu">
+                <svg class="brand-glyph" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+                    <path d="M7 3h10l-.6 5H7.6z" fill="currentColor"/>
+                    <path d="M8 10h8l-1.3 10.4a2.7 2.7 0 0 1-5.4 0z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                    <path d="M8.6 13.5h6.8M9 16.6h6M9.6 19.4h4.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+                <span class="brand-name" data-i18n="pageTitle">İmplant Bilgi Platformu</span>
+            </a>
+
+            <nav class="main-nav" id="mainNav" aria-label="Ana menü">
+                <a href="#simulation-section" class="nav-link" data-i18n="navSimulation">3D Simülasyon</a>
+                <a href="#atlas-section" class="nav-link" data-i18n="educationCards">Eğitim Kartları</a>
+                <a href="#guide-section" class="nav-link" data-i18n="navGuide">Rehber</a>
+                <a href="#health-section" class="nav-link" data-i18n="navHealth">Sağlık Profili</a>
+                <a href="#footer-section" class="nav-link" data-i18n="navPrivacy">KVKK &amp; Gizlilik</a>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" id="headerSearchBtn" class="icon-btn" data-i18n-label="searchCardsLabel" data-i18n-title="searchCardsLabel" aria-label="Kartlarda ara" title="Kartlarda ara">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                </button>
+
+                <div class="mode-switch" role="group" data-i18n-label="modeLabel" aria-label="Anlatım modu">
+                    <button type="button" class="mode-btn is-active" data-mode="patient" id="modePatientBtn" aria-pressed="true">
+                        <i class="fa-solid fa-user-check" aria-hidden="true"></i>
+                        <span data-i18n="modePatient">Hasta Modu</span>
+                    </button>
+                    <button type="button" class="mode-btn" data-mode="clinical" id="modeClinicalBtn" aria-pressed="false">
+                        <i class="fa-solid fa-stethoscope" aria-hidden="true"></i>
+                        <span data-i18n="modeClinical">Klinik &amp; Öğrenci</span>
+                    </button>
+                </div>
+
+                <button type="button" id="langToggleBtn" class="text-btn" data-i18n-label="langLabel" aria-label="Dili değiştir">
+                    <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                    <span id="currentLangLabel">TR</span>
+                </button>
+
+                <button type="button" id="themeToggleBtn" class="icon-btn" data-i18n-label="themeLabel" aria-label="Temayı değiştir">
+                    <i class="fa-regular fa-moon" id="themeIcon" aria-hidden="true"></i>
+                </button>
+
+                <div class="profile-container" id="profileContainer" hidden>
+                    <button type="button" class="profile-circle" id="profileBtn" aria-haspopup="true" aria-expanded="false" data-i18n-label="profileLabel" aria-label="Kullanıcı menüsü">
+                        <i class="fa-solid fa-user" id="headerUserIcon" aria-hidden="true"></i>
+                        <img id="headerUserAvatar" src="" alt="" hidden>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <div class="user-info">
+                            <strong id="dropdownUserName" data-i18n="defaultUserName">Kullanıcı Adı</strong>
+                            <span id="dropdownUserEmail"></span>
+                        </div>
+                        <ul>
+                            <li><button type="button" id="openProfileSettingsFromDropdown"><i class="fa-solid fa-gear" aria-hidden="true"></i> <span data-i18n="accountSettings">Hesap Ayarları</span></button></li>
+                            <li><button type="button" id="openPrivacyFromDropdown"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> <span data-i18n="privacyControl">Gizlilik ve Veri Kontrolü</span></button></li>
+                            <li><button type="button" id="dropdownLogoutBtn" class="danger-item"><i class="fa-solid fa-power-off" aria-hidden="true"></i> <span data-i18n="logoutBtn">Çıkış Yap</span></button></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <a href="login.html" class="login-btn" id="mainLoginBtn">
+                    <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> <span data-i18n="loginBtn">Giriş Yap</span>
+                </a>
+
+                <button type="button" id="menuToggle" class="icon-btn menu-toggle" aria-expanded="false" aria-controls="mainNav" data-i18n-label="menuLabel" aria-label="Menü">
+                    <i class="fa-solid fa-bars" id="menuIcon" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <noscript><p class="noscript-note">Bu sayfanın kartları ve 3D modeli için JavaScript gerekir.</p></noscript>
+
+        <!-- Giriş: başlık + dönen gerçek implant modeli -->
+        <section class="hero" aria-labelledby="heroTitle">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <h1 id="heroTitle" class="hero-title" data-i18n="heroTitle">İmplantı üç boyutta, parça parça inceleyin</h1>
+                    <p class="hero-subtitle" data-i18n="heroSubtitle">Gövde geometrilerini, bağlantı tiplerini ve klinik sistemleri etkileşimli modeller üzerinde karşılaştırın. Her kavram hem hasta hem klinik diliyle anlatılır.</p>
+                    <div class="hero-actions">
+                        <a href="#atlas-section" class="btn btn-primary">
+                            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                            <span data-i18n="educationCards">Eğitim Kartları</span>
+                        </a>
+                        <button type="button" id="heroOpenAiBtn" class="btn btn-quiet">
+                            <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
+                            <span data-i18n="heroCtaAi">Asistana sor</span>
+                        </button>
+                    </div>
+                </div>
+
+                <figure class="hero-stage">
+                    <div class="hero-stage-canvas" id="heroStage" tabindex="0" role="img" aria-label="3D implant modeli"></div>
+                    <ul class="hero-parts">
+                        <li data-i18n="heroPartCrown">Kron</li>
+                        <li data-i18n="heroPartAbutment">Dayanak (abutment)</li>
+                        <li data-i18n="heroPartFixture">İmplant gövdesi</li>
+                    </ul>
+                    <figcaption data-i18n="heroStageCaption">Tek diş implantı örneği. Sürükleyerek döndürün.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Bölüm: harici 3D simülasyon -->
+        <section id="simulation-section" class="sim-band" data-section-key="navSimulation" aria-labelledby="simTitle">
+            <div class="container">
+                <div class="sim-head">
+                    <div>
+                        <h2 id="simTitle" data-i18n="panel3dTitle">3D diş ve implant inceleme alanı</h2>
+                        <p data-i18n="panel3dSubtitle">Modeli döndürmek, incelemek ve simülasyonu görmek için fare ile sürükleyin</p>
+                    </div>
+                    <div class="sim-tools">
+                        <button type="button" id="simFullscreenBtn" class="tool-btn">
+                            <i class="fa-solid fa-expand" id="simFullscreenIcon" aria-hidden="true"></i>
+                            <span id="simFullscreenText" data-i18n="simFullscreen">Tam ekran</span>
+                        </button>
+                        <a id="simOpenNew" class="tool-btn" href="https://implant-wise-ai-dental-platform.vercel.app/" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            <span data-i18n="simOpenNew">Yeni sekmede aç</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sim-frame" id="simFrame">
+                    <div class="sim-loading" id="simLoading" role="status">
+                        <span class="spinner" aria-hidden="true"></span>
+                        <span data-i18n="simLoading">3D model yükleniyor</span>
+                    </div>
+                    <p class="sim-slow" id="simSlow" hidden data-i18n="simSlow">Model geç yükleniyor. Bağlantınızı kontrol edin ya da yeni sekmede açın.</p>
+                    <iframe id="implantSimIframe" title="3D Diş &amp; İmplant Simülasyonu" loading="lazy" allow="fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bölüm: eğitim kartları -->
+        <section id="atlas-section" class="atlas" data-section-key="educationCards" aria-labelledby="atlasTitle">
+            <div class="container">
+                <div class="atlas-head">
+                    <div class="atlas-titles">
+                        <h2 id="atlasTitle" class="section-title" data-i18n="eduModalTitle">İmplant Eğitim Kartları</h2>
+                        <p class="section-desc" data-i18n="eduIntroNote">Kavramlar, anatomik kategoriler, geometriler, bağlantı arayüzleri ve klinik sistemler için 3 boyutlu görsel destekli bilgilendirme kartları.</p>
+                    </div>
+                    <div class="atlas-search">
+                        <label for="atlasSearchInput" class="sr-only" data-i18n="searchCardsLabel">Kartlarda ara</label>
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <input type="search" id="atlasSearchInput" placeholder="Kartlarda ara (ör: sinüs, konik, kafes, Straumann)" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="atlasSearchResults" aria-autocomplete="list">
+                        <div id="atlasSearchResults" class="search-results" role="listbox"></div>
+                    </div>
+                </div>
+
+                <div class="edu-tabs" id="eduTabs" role="tablist" data-i18n-label="tabsLabel" aria-label="Kart kategorileri"></div>
+                <div id="eduPanels"></div>
+            </div>
+        </section>
+
+        <!-- Bölüm: rehber (mod'a göre içerik) -->
+        <section id="guide-section" class="guide" data-section-key="navGuide" aria-labelledby="guideTitle">
+            <div class="container">
+                <div class="atlas-head">
+                    <div class="atlas-titles">
+                        <h2 id="guideTitle" class="section-title" data-guide="title">Rehber</h2>
+                        <p class="section-desc" data-guide="desc"></p>
+                    </div>
+                </div>
+                <div id="guidePatient" class="guide-grid"></div>
+                <div id="guideClinical" class="guide-grid" hidden></div>
+                <p class="guide-disclaimer" data-guide="disclaimer"></p>
+            </div>
+        </section>
+
+        <!-- Bölüm: sağlık profili -->
+        <section id="health-section" class="health" data-section-key="navHealth" aria-labelledby="healthTitle">
+            <div class="container health-grid">
+                <div class="health-main">
+                    <div class="health-head">
+                        <div>
+                            <h2 id="healthTitle" class="section-title" data-i18n="healthSectionTitle">Sağlık ve diş durumunuz</h2>
+                            <p class="section-desc" data-i18n="healthBannerSub">Birkaç bilgiyi bu tarayıcıya kaydedin.</p>
+                        </div>
+                        <button type="button" id="openProfileSettings" class="btn btn-quiet btn-sm" hidden>
+                            <i class="fa-solid fa-id-card" aria-hidden="true"></i> <span data-i18n="profileSettings">Profil Ayarları</span>
+                        </button>
+                    </div>
+
+                    <form id="inlineHealthForm" class="health-form" novalidate>
+                        <div class="field">
+                            <label for="inlineAge" data-i18n="labelAge">Yaşınız</label>
+                            <input type="number" id="inlineAge" min="1" max="120" inputmode="numeric" placeholder="Örn: 35">
+                        </div>
+                        <div class="field">
+                            <label for="inlineMissingTeeth" data-i18n="labelMissingTeeth">Eksik dişiniz var mı?</label>
+                            <select id="inlineMissingTeeth">
+                                <option value="Belirtilmedi" data-i18n="optNotSpecified">Seçmek İstemiyorum</option>
+                                <option value="Yok" data-i18n="optMissingNone">Hayır, yok</option>
+                                <option value="1-2 Diş" data-i18n="optMissing1to2">1 veya 2 adet eksik</option>
+                                <option value="3 ve daha fazla" data-i18n="optMissing3Plus">3 ve daha fazla eksik</option>
+                                <option value="Tam dişsizlik" data-i18n="optMissingFull">Tam dişsizlik</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="inlineChronicSelect" data-i18n="labelChronicDisease">Kronik bir rahatsızlığınız var mı?</label>
+                            <select id="inlineChronicSelect">
+                                <option value="Belirtilmedi" data-i18n="optNotSpecified">Seçmek İstemiyorum</option>
+                                <option value="Yok" data-i18n="optChronicNone">Hayır, yok</option>
+                                <option value="Var" data-i18n="optChronicYes">Evet, var</option>
+                            </select>
+                        </div>
+                        <div class="field" id="inlineChronicDetailWrap" hidden>
+                            <label for="inlineChronicDetail" data-i18n="labelChronicDetail">Rahatsızlığınızı belirtiniz</label>
+                            <input type="text" id="inlineChronicDetail" maxlength="120" placeholder="Rahatsızlığınızı buraya yazınız">
+                        </div>
+                        <div class="field">
+                            <label for="inlineSmoking" data-i18n="labelSmoking">Sigara kullanıyor musunuz?</label>
+                            <select id="inlineSmoking">
+                                <option value="Belirtilmedi" data-i18n="optNotSpecified">Seçmek İstemiyorum</option>
+                                <option value="Kullanmıyorum" data-i18n="optSmokeNo">Kullanmıyorum</option>
+                                <option value="Kullanıyorum" data-i18n="optSmokeYes">Kullanıyorum</option>
+                            </select>
+                        </div>
+
+                        <label class="consent field-wide">
+                            <input type="checkbox" id="inlineConsent">
+                            <span data-i18n="consentLabel">Sağlık bilgilerimin bu tarayıcıda yerel olarak saklanmasına açık rıza veriyorum.</span>
+                        </label>
+
+                        <div class="form-actions field-wide">
+                            <button type="submit" class="btn btn-primary" data-i18n="saveChangesBtn">Değişiklikleri Kaydet</button>
+                            <p id="healthStatus" class="form-status" role="status" aria-live="polite"></p>
+                        </div>
+                    </form>
+                </div>
+
+                <aside class="insights" aria-labelledby="insightsTitle">
+                    <h3 id="insightsTitle" data-i18n="insightsTitle">Durumunuza göre genel notlar</h3>
+                    <div id="healthInsights" aria-live="polite"></div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer-section" class="site-footer" data-section-key="navPrivacy">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <strong data-i18n="pageTitle">İmplant Bilgi Platformu</strong>
+                <p data-i18n="footerDisclaimer">Bu platformdaki 3D simülasyonlar ve klinik eğitim kartları yalnızca bilgilendirme amaçlıdır; muayene ve teşhisin yerine geçmez.</p>
+                <p data-i18n="footerBrandNote">Marka adları yalnızca eğitim amaçlı örnek olarak anılır.</p>
+            </div>
+            <div class="footer-controls">
+                <h2 class="footer-heading" data-i18n="privacyControl">Gizlilik ve Veri Kontrolü</h2>
+                <div class="footer-btn-row">
+                    <button type="button" id="openPrivacyBtn" class="foot-btn">
+                        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> <span data-i18n="privacyControl">Gizlilik ve Veri Kontrolü</span>
+                    </button>
+                    <button type="button" id="footerClearChatBtn" class="foot-btn">
+                        <i class="fa-solid fa-broom" aria-hidden="true"></i> <span data-i18n="clearChatBtn">Sohbet Geçmişini Temizle</span>
+                    </button>
+                    <button type="button" id="logoutBtn" class="foot-btn danger" hidden>
+                        <i class="fa-solid fa-power-off" aria-hidden="true"></i> <span data-i18n="logoutBtn">Çıkış Yap</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Asistan -->
+    <div class="ai-root" id="aiFloatingWidget">
+        <section class="ai-window" id="aiChatWindow" aria-hidden="true" aria-labelledby="aiTitle">
+            <header class="ai-head">
+                <div class="ai-head-titles">
+                    <strong id="aiTitle" data-i18n="aiAssistantTitle">Asistan</strong>
+                    <span id="aiContextBadge" class="ai-context-badge"></span>
+                </div>
+                <div class="ai-head-actions">
+                    <button type="button" id="aiFullscreenBtn" class="ai-icon-btn" aria-label="Tam ekran"><i class="fa-solid fa-expand" id="aiFullscreenIcon" aria-hidden="true"></i></button>
+                    <button type="button" id="closeAiWindowBtn" class="ai-icon-btn" data-i18n-label="closeLabel" aria-label="Kapat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                </div>
+            </header>
+            <p class="ai-disclosure" data-i18n="aiDisclosure">Yapay zeka destekli eğitim asistanı. Tanı veya tedavi önerisi vermez.</p>
+            <div class="ai-context-bar">
+                <button type="button" id="aiSummarizeBtn" class="ai-summarize-btn">
+                    <i class="fa-solid fa-list-ul" aria-hidden="true"></i>
+                    <span id="aiSummarizeText" data-i18n="summarizeSection">Bu bölümü özetle</span>
+                </button>
+            </div>
+            <div class="ai-body" id="chatHistory" role="log" aria-live="polite">
+                <div class="message ai-message" data-i18n="aiWelcomeMsg"></div>
+            </div>
+            <div class="ai-foot">
+                <div class="ai-quick">
+                    <button type="button" id="aiQuickToggle" class="ai-quick-toggle" aria-expanded="false" aria-controls="aiQuickChips">
+                        <span id="aiQuickLabel" data-i18n="aiQuickLabel">Örnek sorular</span>
+                        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                    </button>
+                    <div class="ai-quick-chips" id="aiQuickChips" hidden></div>
+                </div>
+                <form class="ai-form" id="aiForm">
+                    <label for="aiInput" class="sr-only" data-i18n="aiInputLabel">Sorunuzu yazın</label>
+                    <input type="text" id="aiInput" placeholder="Yapay zekaya sorun..." autocomplete="off" maxlength="500">
+                    <button type="submit" id="aiSendBtn" aria-label="Gönder"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+                </form>
+            </div>
+        </section>
+
+        <button type="button" id="aiFabBtn" class="ai-fab" aria-expanded="false" aria-controls="aiChatWindow">
+            <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
+            <span data-i18n="aiFabLabel">Asistana sor</span>
+        </button>
+    </div>
+
+    <!-- Profil ayarları -->
+    <div id="profileModal" class="modal-overlay" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+            <div class="modal-head">
+                <h2 id="profileModalTitle" data-i18n="profileModalTitle">Profil Ayarları</h2>
+                <button type="button" class="ai-icon-btn modal-close" id="closeProfileModal" data-i18n-label="closeLabel" aria-label="Kapat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="avatar-row">
+                    <div class="avatar-preview">
+                        <i class="fa-solid fa-user" id="defaultAvatarIcon" aria-hidden="true"></i>
+                        <img id="profileAvatarImg" src="" alt="" hidden>
+                    </div>
+                    <label for="avatarUpload" class="btn btn-quiet btn-sm" data-i18n="uploadPhotoBtn">Fotoğraf Yükle</label>
+                    <input type="file" id="avatarUpload" accept="image/*" class="sr-only">
+                </div>
+
+                <form id="profileUpdateForm" novalidate>
+                    <div class="form-grid-2">
+                        <div class="field"><label for="updateName" data-i18n="labelName">İsim Soyisim</label><input type="text" id="updateName" required autocomplete="name"></div>
+                        <div class="field"><label for="updateEmail" data-i18n="labelEmail">E-posta Adresi</label><input type="email" id="updateEmail" required autocomplete="email"></div>
+                        <div class="field"><label for="updateRole" data-i18n="labelRole">Mevcut Rol</label><input type="text" id="updateRole" disabled></div>
+                        <div class="field"><label for="updatePassword" data-i18n="labelNewPassword">Yeni Şifre (İsteğe Bağlı)</label><input type="password" id="updatePassword" autocomplete="new-password" minlength="8" placeholder="Değiştirmek istemiyorsanız boş bırakın"></div>
+                    </div>
+
+                    <h3 class="modal-subhead" data-i18n="healthSectionTitle">Sağlık ve diş durumunuz</h3>
+
+                    <div class="form-grid-2">
+                        <div class="field"><label for="updateAge" data-i18n="labelAge">Yaşınız</label><input type="number" id="updateAge" min="1" max="120" inputmode="numeric"></div>
+                        <div class="field">
+                            <label for="updateMissingTeeth" data-i18n="labelMissingTeeth">Eksik dişiniz var mı?</label>
+                            <select id="updateMissingTeeth">
+                                <option value="Belirtilmedi" data-i18n="optNotSpecified">Seçmek İstemiyorum</option>
+                                <option value="Yok" data-i18n="optMissingNone">Hayır, yok</option>
+                                <option value="1-2 Diş" data-i18n="optMissing1to2">1 veya 2 adet eksik</option>
+                                <option value="3 ve daha fazla" data-i18n="optMissing3Plus">3 ve daha fazla eksik</option>
+                                <option value="Tam dişsizlik" data-i18n="optMissingFull">Tam dişsizlik</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="updateChronicDiseaseSelect" data-i18n="labelChronicDisease">Kronik bir rahatsızlığınız var mı?</label>
+                            <select id="updateChronicDiseaseSelect">
+                                <option value="Belirtilmedi" data-i18n="optNotSpecified">Seçmek İstemiyorum</option>
+                                <option value="Yok" data-i18n="optChronicNone">Hayır, yok</option>
+                                <option value="Var" data-i18n="optChronicYes">Evet, var</option>
+                            </select>
+                        </div>
+                        <div class="field" id="chronicDiseaseDetailGroup" hidden>
+                            <label for="updateChronicDiseaseDetail" data-i18n="labelChronicDetail">Rahatsızlığınızı belirtiniz</label>
+                            <input type="text" id="updateChronicDiseaseDetail" maxlength="120">
+                        </div>
+                        <div class="field">
+                            <label for="updateSmoking" data-i18n="labelSmoking">Sigara kullanıyor musunuz?</label>
+                            <select id="updateSmoking">
+                                <option value="Belirtilmedi" data-i18n="optNotSpecified">Seçmek İstemiyorum</option>
+                                <option value="Kullanmıyorum" data-i18n="optSmokeNo">Kullanmıyorum</option>
+                                <option value="Kullanıyorum" data-i18n="optSmokeYes">Kullanıyorum</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <label class="consent">
+                        <input type="checkbox" id="updateConsent">
+                        <span data-i18n="consentLabel">Açık rıza</span>
+                    </label>
+
+                    <button type="submit" class="btn btn-primary full-width" data-i18n="saveChangesBtn">Değişiklikleri Kaydet</button>
+                    <p id="profileStatus" class="form-status" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gizlilik ve veri kontrolü -->
+    <div id="privacyModal" class="modal-overlay" hidden>
+        <div class="modal modal-narrow" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+            <div class="modal-head">
+                <h2 id="privacyModalTitle" data-i18n="privacyControl">Gizlilik ve Veri Kontrolü</h2>
+                <button type="button" class="ai-icon-btn modal-close" id="closePrivacyModal" data-i18n-label="closeLabel" aria-label="Kapat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            </div>
+            <div class="modal-body prose">
+                <h3 data-i18n="privTitle1">Sağlık verileriniz</h3>
+                <p data-i18n-html="privBody1"></p>
+                <h3 data-i18n="privTitle2">Yapay zeka asistanı</h3>
+                <p data-i18n-html="privBody2"></p>
+                <h3 data-i18n="privTitle3">Verilerinizi silme</h3>
+                <p data-i18n-html="privBody3"></p>
+
+                <h3 class="center-head" data-i18n="privCenterTitle">Veri kontrol merkezi</h3>
+                <div class="data-actions">
+                    <button type="button" id="clearChatHistoryBtn" class="btn btn-quiet full-width"><i class="fa-solid fa-broom" aria-hidden="true"></i> <span data-i18n="privClearChat">Asistan sohbetini temizle</span></button>
+                    <button type="button" id="deleteAccountBtn" class="btn btn-danger full-width"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> <span data-i18n="privDeleteAccount">Verilerimi ve hesabımı sil</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* aiEndpoint: kendi sunucunuzdaki proxy adresi (ör. "/api/chat"). Boşsa asistan sayfadaki kartlardan yerel yanıt üretir.
+           API anahtarını ASLA bu dosyaya yazmayın. */
+        window.APP_CONFIG = { aiEndpoint: "/api/chat" };
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="content.js"></script>
+    <script src="guide.js"></script>
+    <script src="auth.js"></script>
+    <script src="viewer3d.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

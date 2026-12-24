@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Giriş Yap / Kayıt Ol</title>
+    <meta name="robots" content="noindex">
+    <script>
+        try { if (localStorage.getItem("siteTheme") === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <main class="auth-layout">
+        <aside class="auth-side">
+            <a href="index.html" class="auth-back"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span data-i18n="back">Ana sayfaya dön</span></a>
+            <div class="auth-side-copy">
+                <h1 data-i18n="sideTitle">Hesabınızla, anlatımı size göre ayarlayın</h1>
+                <p data-i18n="sideText">Hasta ve ziyaretçiler sade anlatımla, öğrenci ve hekimler protokol ve tork değerleriyle başlar. İstediğiniz an değiştirebilirsiniz.</p>
+            </div>
+        </aside>
+
+        <section class="auth-main">
+            <div class="auth-tools">
+                <button type="button" id="langBtn" class="tool" aria-label="Dil / Language"><i class="fa-solid fa-globe" aria-hidden="true"></i> <span id="langLabel">TR</span></button>
+            </div>
+
+            <div class="auth-card">
+                <div class="auth-tabs" role="tablist">
+                    <button class="tab-btn active" id="tabLogin" role="tab" aria-selected="true" aria-controls="formLogin" data-i18n="tabLogin">Giriş Yap</button>
+                    <button class="tab-btn" id="tabRegister" role="tab" aria-selected="false" aria-controls="formRegister" data-i18n="tabRegister">Kayıt Ol</button>
+                </div>
+
+                <form id="formLogin" class="auth-form active" role="tabpanel" aria-labelledby="tabLogin" novalidate>
+                    <h2 data-i18n="loginTitle">Tekrar hoş geldiniz</h2>
+                    <div class="field">
+                        <label for="loginEmail" data-i18n="email">E-posta adresi</label>
+                        <input type="email" id="loginEmail" autocomplete="email" required>
+                    </div>
+                    <div class="field">
+                        <label for="loginPassword" data-i18n="password">Şifre</label>
+                        <div class="pw-wrap">
+                            <input type="password" id="loginPassword" autocomplete="current-password" required>
+                            <button type="button" class="pw-toggle" data-target="loginPassword" aria-label="Şifreyi göster"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
+                        </div>
+                    </div>
+                    <p class="form-msg" id="loginMsg" role="alert"></p>
+                    <button type="submit" class="submit-btn" data-i18n="loginSubmit">Giriş yap</button>
+                </form>
+
+                <form id="formRegister" class="auth-form" role="tabpanel" aria-labelledby="tabRegister" novalidate>
+                    <h2 data-i18n="registerTitle">Hesap oluşturun</h2>
+                    <div class="field">
+                        <label for="regName" data-i18n="name">İsim soyisim</label>
+                        <input type="text" id="regName" autocomplete="name" required>
+                    </div>
+                    <div class="field">
+                        <label for="regEmail" data-i18n="email">E-posta adresi</label>
+                        <input type="email" id="regEmail" autocomplete="email" required>
+                    </div>
+                    <div class="field">
+                        <label for="regPassword" data-i18n="passwordNew">Şifre belirleyin (en az 8 karakter)</label>
+                        <div class="pw-wrap">
+                            <input type="password" id="regPassword" autocomplete="new-password" minlength="8" required>
+                            <button type="button" class="pw-toggle" data-target="regPassword" aria-label="Şifreyi göster"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="regRole" data-i18n="role">Rolünüz</label>
+                        <select id="regRole" required>
+                            <option value="" disabled selected data-i18n="rolePick">Rolünüzü seçin</option>
+                            <option value="Öğrenci" data-i18n="roleStudent">Öğrenci</option>
+                            <option value="Diş Hekimi" data-i18n="roleDentist">Diş Hekimi</option>
+                            <option value="Hasta" data-i18n="rolePatient">Hasta</option>
+                            <option value="Ziyaretçi" data-i18n="roleVisitor">Ziyaretçi</option>
+                        </select>
+                    </div>
+                    <p class="form-msg" id="registerMsg" role="alert"></p>
+                    <button type="submit" class="submit-btn" data-i18n="registerSubmit">Hesap oluştur</button>
+                    <p class="hint" data-i18n="localNote">Hesap bilgileriniz yalnızca bu tarayıcıda saklanır; şifre özet olarak tutulur.</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>
