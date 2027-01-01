@@ -1,118 +1,94 @@
-(function () {
-    "use strict";
+const tabLogin = document.getElementById('tabLogin');
+const tabRegister = document.getElementById('tabRegister');
+const formLogin = document.getElementById('formLogin');
+const formRegister = document.getElementById('formRegister');
 
-    const TEXT = {
-        tr: {
-            back: "Ana sayfaya dön", sideTitle: "Hesabınızla, anlatımı size göre ayarlayın",
-            sideText: "Hasta ve ziyaretçiler sade anlatımla, öğrenci ve hekimler protokol ve tork değerleriyle başlar. İstediğiniz an değiştirebilirsiniz.",
-            tabLogin: "Giriş Yap", tabRegister: "Kayıt Ol", loginTitle: "Tekrar hoş geldiniz", email: "E-posta adresi", password: "Şifre",
-            loginSubmit: "Giriş yap", registerTitle: "Hesap oluşturun", name: "İsim soyisim", passwordNew: "Şifre belirleyin (en az 8 karakter)",
-            role: "Rolünüz", rolePick: "Rolünüzü seçin", roleStudent: "Öğrenci", roleDentist: "Diş Hekimi", rolePatient: "Hasta", roleVisitor: "Ziyaretçi",
-            registerSubmit: "Hesap oluştur", localNote: "Hesap bilgileriniz yalnızca bu tarayıcıda saklanır; şifre özet olarak tutulur.",
-            showPw: "Şifreyi göster", hidePw: "Şifreyi gizle",
-            errFill: "Lütfen tüm alanları doldurun.", errEmail: "Geçerli bir e-posta adresi girin.", errPw: "Şifre en az 8 karakter olmalıdır.",
-            errExists: "Bu e-posta adresi zaten kayıtlı. Giriş yapmayı deneyin.", errBad: "E-posta veya şifre hatalı.",
-            errCrypto: "Bu işlem için güvenli bağlantı (https) gerekir.", errStorage: "Tarayıcı verileri kaydedemedi. Gizli sekmede olabilirsiniz.",
-            okRegistered: "Kayıt tamamlandı. Şimdi giriş yapabilirsiniz."
-        },
-        en: {
-            back: "Back to home", sideTitle: "Set the explanations to fit you with an account",
-            sideText: "Patients and visitors start with plain language; students and dentists start with protocol and torque values. Change it any time.",
-            tabLogin: "Sign In", tabRegister: "Register", loginTitle: "Welcome back", email: "Email address", password: "Password",
-            loginSubmit: "Sign in", registerTitle: "Create an account", name: "Full name", passwordNew: "Choose a password (at least 8 characters)",
-            role: "Your role", rolePick: "Select your role", roleStudent: "Student", roleDentist: "Dentist", rolePatient: "Patient", roleVisitor: "Visitor",
-            registerSubmit: "Create account", localNote: "Your account details are stored only in this browser; the password is kept as a hash.",
-            showPw: "Show password", hidePw: "Hide password",
-            errFill: "Please fill in all fields.", errEmail: "Enter a valid email address.", errPw: "Password must be at least 8 characters.",
-            errExists: "This email address is already registered. Try signing in.", errBad: "Incorrect email or password.",
-            errCrypto: "A secure connection (https) is required for this.", errStorage: "The browser could not save data. You may be in a private window.",
-            okRegistered: "Registration complete. You can sign in now."
-        }
-    };
+tabLogin.addEventListener('click', () => {
+    tabLogin.classList.add('active');
+    tabRegister.classList.remove('active');
+    formLogin.classList.add('active');
+    formRegister.classList.remove('active');
+});
 
-    const $ = (id) => document.getElementById(id);
-    const getLang = () => { try { return localStorage.getItem("siteLang") === "en" ? "en" : "tr"; } catch (_) { return "tr"; } };
-    const t = (k) => TEXT[getLang()][k];
+tabRegister.addEventListener('click', () => {
+    tabRegister.classList.add('active');
+    tabLogin.classList.remove('active');
+    formRegister.classList.add('active');
+    formLogin.classList.remove('active');
+});
 
-    function paint() {
-        const L = getLang();
-        document.documentElement.lang = L;
-        document.title = L === "en" ? "Sign In / Register" : "Giriş Yap / Kayıt Ol";
-        $("langLabel").textContent = L.toUpperCase();
-        document.querySelectorAll("[data-i18n]").forEach((el) => { const v = TEXT[L][el.dataset.i18n]; if (v) el.textContent = v; });
-        document.querySelectorAll(".pw-toggle").forEach((b) => {
-            const shown = $(b.dataset.target).type === "text";
-            b.setAttribute("aria-label", shown ? t("hidePw") : t("showPw"));
+function normalizeRole(rawRole) {
+    const r = (rawRole || '').toLowerCase();
+    if (r.includes('admin') || r.includes('yönetici')) return 'Admin';
+    if (r.includes('hekim') || r.includes('doktor')) return 'Hekim';
+    if (r.includes('öğrenci') || r.includes('ogrenci')) return 'Öğrenci';
+    return 'Hasta';
+}
+
+// KAYIT OLMA İŞLEMİ (FastAPI -> PostgreSQL)
+formRegister.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById('regName').value.trim();
+    const email = document.getElementById('regEmail').value.trim();
+    const password = document.getElementById('regPassword').value;
+    const role = normalizeRole(document.getElementById('regRole').value);
+    const adminCodeInput = document.getElementById('regAdminCode');
+    const admin_code = adminCodeInput ? adminCodeInput.value.trim() : '';
+
+    try {
+        const res = await fetch('/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password, role, admin_code })
         });
+        const data = await res.json();
+
+        if (!res.ok) {
+            alert(data.detail || 'Kayıt sırasında bir hata oluştu!');
+            return;
+        }
+
+        localStorage.setItem('registered_name_' + email, name);
+        alert(`Kayıt başarılı (${data.rol})! Şimdi giriş yapabilirsiniz.`);
+        tabLogin.click();
+        document.getElementById('loginEmail').value = email;
+    } catch (err) {
+        alert('Sunucuya bağlanılamadı! FastAPI sunucusunun çalıştığından emin olun.');
     }
-    $("langBtn").addEventListener("click", () => {
-        const next = getLang() === "tr" ? "en" : "tr";
-        try { localStorage.setItem("siteLang", next); localStorage.setItem("lang", next); } catch (_) {}
-        paint();
-    });
+});
 
-    if (Auth.session()) { window.location.replace("index.html"); return; }
+// GİRİŞ YAPMA İŞLEMİ (FastAPI -> JWT Token)
+formLogin.addEventListener('submit', async function (e) {
+    e.preventDefault();
 
-    const tabLogin = $("tabLogin"), tabRegister = $("tabRegister"), formLogin = $("formLogin"), formRegister = $("formRegister");
-    function showTab(login) {
-        tabLogin.classList.toggle("active", login);
-        tabRegister.classList.toggle("active", !login);
-        tabLogin.setAttribute("aria-selected", String(login));
-        tabRegister.setAttribute("aria-selected", String(!login));
-        formLogin.classList.toggle("active", login);
-        formRegister.classList.toggle("active", !login);
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+
+    try {
+        const res = await fetch('/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+            alert(data.detail || 'E-posta veya şifre hatalı!');
+            return;
+        }
+
+        const savedName = localStorage.getItem('registered_name_' + email) || email.split('@')[0];
+        localStorage.setItem('access_token', data.access_token);
+        localStorage.setItem('active_user', JSON.stringify({
+            name: savedName,
+            email: email,
+            role: data.role
+        }));
+
+        alert(`Hoş geldin, ${savedName} (${data.role})!`);
+        window.location.href = 'index.html';
+    } catch (err) {
+        alert('Sunucuya bağlanılamadı! FastAPI sunucusunun çalıştığından emin olun.');
     }
-    tabLogin.addEventListener("click", () => showTab(true));
-    tabRegister.addEventListener("click", () => showTab(false));
-
-    document.querySelectorAll(".pw-toggle").forEach((b) => b.addEventListener("click", () => {
-        const input = $(b.dataset.target);
-        input.type = input.type === "password" ? "text" : "password";
-        b.firstElementChild.className = input.type === "text" ? "fa-regular fa-eye-slash" : "fa-regular fa-eye";
-        paint();
-    }));
-
-    const msg = (el, text, ok) => { el.textContent = text || ""; el.classList.toggle("ok", !!ok); };
-    const validEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
-    const modeForRole = (role) => (role === "Öğrenci" || role === "Diş Hekimi" ? "clinical" : "patient");
-
-    formRegister.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const out = $("registerMsg");
-        const name = $("regName").value.trim(), email = $("regEmail").value.trim(), password = $("regPassword").value, role = $("regRole").value;
-        if (!name || !email || !password || !role) return msg(out, t("errFill"));
-        if (!validEmail(email)) return msg(out, t("errEmail"));
-        if (password.length < 8) return msg(out, t("errPw"));
-        const btn = formRegister.querySelector(".submit-btn");
-        btn.disabled = true;
-        try {
-            const res = await Auth.register({ name, email, password, role });
-            if (res.error === "exists") return msg(out, t("errExists"));
-            if (res.error) return msg(out, t("errStorage"));
-            msg(out, "");
-            showTab(true);
-            $("loginEmail").value = res.email;
-            msg($("loginMsg"), t("okRegistered"), true);
-            $("loginPassword").focus();
-        } catch (_) { msg(out, t("errCrypto")); }
-        finally { btn.disabled = false; }
-    });
-
-    formLogin.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const out = $("loginMsg");
-        const email = $("loginEmail").value.trim(), password = $("loginPassword").value;
-        if (!email || !password) return msg(out, t("errFill"));
-        const btn = formLogin.querySelector(".submit-btn");
-        btn.disabled = true;
-        try {
-            const user = await Auth.login(email, password);
-            if (!user) return msg(out, t("errBad"));
-            try { localStorage.setItem("siteUserMode", modeForRole(user.role)); } catch (_) {}
-            window.location.href = "index.html";
-        } catch (_) { msg(out, t("errCrypto")); }
-        finally { btn.disabled = false; }
-    });
-
-    paint();
-})();
+});

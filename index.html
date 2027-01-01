@@ -1,445 +1,1132 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>İmplant Bilgi Platformu</title>
-    <meta name="description" content="Dental implant sistemlerini etkileşimli 3D modeller ve hasta/klinik dilinde eğitim kartlarıyla inceleyin.">
-    <meta name="theme-color" content="#F2F4F4">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A131B'/%3E%3Cpath d='M12 9h8l-1.5 15a2.5 2.5 0 0 1-5 0z' fill='%23B2335E'/%3E%3C/svg%3E">
-    <script>
-        try {
-            if (localStorage.getItem("siteTheme") === "dark") document.documentElement.setAttribute("data-theme", "dark");
-        } catch (e) {}
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İmplant Bilgi Platformu</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0d6efd">
+<meta name="description" content="ImplantWise: 22 implant markası karşılaştırma matrisi, ameliyat sonrası 7 günlük buz/bakım sayacı ve hasta eğitim rehberi.">
+<style>
+.edu-fullscreen-modal {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    max-width: 100vw;
+    max-height: 100vh;
+    z-index: 99999;
+    padding: 0;
+    margin: 0;
+}
+.edu-fullscreen-box {
+    width: 100vw;
+    height: 100vh;
+    max-width: 100vw;
+    max-height: 100vh;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--card-bg, #ffffff);
+}
+.edu-fullscreen-body {
+    flex: 1 1 auto;
+    max-height: none;
+    overflow-y: auto;
+    padding: 24px 32px;
+}
+.edu-intro-text {
+    margin-bottom: 18px;
+    color: var(--text-muted, #64748b);
+    font-size: 14px;
+}
+.edu-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-color, #e2e8f0);
+}
+.edu-tab-btn {
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color, #cbd5e1);
+    background: transparent;
+    color: var(--text-color, #334155);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.edu-tab-btn:hover {
+    border-color: var(--primary-color, #10b981);
+    color: var(--primary-color, #10b981);
+}
+.edu-tab-btn.active {
+    background: var(--primary-color, #10b981);
+    color: #ffffff;
+    border-color: var(--primary-color, #10b981);
+}
+.edu-tab-panel {
+    display: none;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 16px;
+}
+.edu-tab-panel.active {
+    display: grid;
+}
+.admin-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+}
+.admin-stat-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    color: #0f172a;
+}
+.admin-stat-card h3 {
+    margin: 0;
+    font-size: 26px;
+    color: #0f766e;
+}
+.admin-stat-card span {
+    font-size: 12.5px;
+    color: #64748b;
+    font-weight: 600;
+}
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin-bottom: 24px;
+    color: #1e293b;
+}
+.admin-table th, .admin-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+}
+.admin-table th {
+    background: #f1f5f9;
+    font-weight: 700;
+    color: #0f172a;
+}
+.badge-risk-high { background: #fee2e2; color: #991b1b; padding: 3px 8px; border-radius: 999px; font-weight: 600; font-size: 12px; }
+.badge-risk-mid { background: #fef3c7; color: #92400e; padding: 3px 8px; border-radius: 999px; font-weight: 600; font-size: 12px; }
+.badge-risk-low { background: #dcfce7; color: #166534; padding: 3px 8px; border-radius: 999px; font-weight: 600; font-size: 12px; }
+.btn-mini-del {
+    background: #ef4444;
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+}
+.btn-mini-del:hover { background: #dc2626; }
+</style>
 </head>
+<section id="karsilastirma" class="comparison-section">
+  <h2>22 İmplant Markası Karşılaştırma Matrisi</h2>
+  <p>Yüzey teknolojisi, iyileşme süresi, menşei, başarı oranı ve maliyet segmentine göre 3 markaya kadar yan yana kıyaslayın.</p>
+
+  <div class="comparison-controls">
+    <select id="marka1" aria-label="1. Marka Seç"></select>
+    <select id="marka2" aria-label="2. Marka Seç"></select>
+    <select id="marka3" aria-label="3. Marka Seç"></select>
+  </div>
+
+  <div class="table-wrapper">
+    <table id="comparisonTable" class="comparison-table">
+      <thead>
+        <tr id="comparisonHeader">
+          <th>Özellik</th>
+          <th>1. Marka</th>
+          <th>2. Marka</th>
+          <th>3. Marka</th>
+        </tr>
+      </thead>
+      <tbody id="comparisonBody">
+        <!-- JavaScript ile dinamik doldurulacak -->
+      </tbody>
+    </table>
+  </div>
+</section>
 <body>
-    <a class="skip-link" href="#simulation-section" data-i18n="skipLink">Ana içeriğe geç</a>
 
-    <header class="site-header" id="siteHeader">
-        <div class="container header-inner">
-            <a href="#top" class="brand" aria-label="İmplant Bilgi Platformu">
-                <svg class="brand-glyph" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
-                    <path d="M7 3h10l-.6 5H7.6z" fill="currentColor"/>
-                    <path d="M8 10h8l-1.3 10.4a2.7 2.7 0 0 1-5.4 0z" fill="none" stroke="currentColor" stroke-width="1.6"/>
-                    <path d="M8.6 13.5h6.8M9 16.6h6M9.6 19.4h4.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-                </svg>
-                <span class="brand-name" data-i18n="pageTitle">İmplant Bilgi Platformu</span>
-            </a>
+<!-- Üst Menü -->
+<header class="header">
+<div class="header-left">
+<button type="button" class="hamburger-btn" id="menuToggle">
+<span></span>
+<span></span>
+<span></span>
+</button>
 
-            <nav class="main-nav" id="mainNav" aria-label="Ana menü">
-                <a href="#simulation-section" class="nav-link" data-i18n="navSimulation">3D Simülasyon</a>
-                <a href="#atlas-section" class="nav-link" data-i18n="educationCards">Eğitim Kartları</a>
-                <a href="#guide-section" class="nav-link" data-i18n="navGuide">Rehber</a>
-                <a href="#health-section" class="nav-link" data-i18n="navHealth">Sağlık Profili</a>
-                <a href="#footer-section" class="nav-link" data-i18n="navPrivacy">KVKK &amp; Gizlilik</a>
-            </nav>
+<button type="button" id="openEducationBtn" class="edu-floating-btn">
+<i class="fa-solid fa-graduation-cap"></i>
+<span data-i18n="educationCards">Eğitim Kartları</span>
+</button>
 
-            <div class="header-actions">
-                <button type="button" id="headerSearchBtn" class="icon-btn" data-i18n-label="searchCardsLabel" data-i18n-title="searchCardsLabel" aria-label="Kartlarda ara" title="Kartlarda ara">
-                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+<button type="button" id="openKdmBtn" class="edu-floating-btn" style="background: #0f766e; color: #fff; margin-left: 8px;">
+<i class="fa-solid fa-stethoscope"></i>
+<span>KDM Klinik Analiz</span>
+</button>
+
+<!-- Sadece Admin Rolüyle Giriş Yapınca Görünür -->
+<button type="button" id="openAdminPanelBtn" class="edu-floating-btn" style="display: none; background: #4338ca; color: #fff; margin-left: 8px;">
+<i class="fa-solid fa-user-shield"></i>
+<span>Yönetici Paneli</span>
+</button>
+
+<div class="profile-container">
+<div class="profile-circle" id="profileBtn">
+<i class="fa-solid fa-user"></i>
+</div>
+<div class="profile-dropdown" id="profileDropdown">
+<div class="user-info">
+<strong data-i18n="defaultUserName">Kullanıcı Adı</strong>
+<span>email@universite.edu.tr</span>
+</div>
+<hr>
+<ul>
+<li id="openProfileSettingsFromDropdown"><i class="fa-solid fa-gear"></i> <span data-i18n="accountSettings">Hesap Ayarları</span></li>
+<li><i class="fa-solid fa-circle-question"></i> <span data-i18n="helpText">Yardım</span></li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="header-center">
+<div class="search-wrapper">
+<i class="fa-solid fa-magnifying-glass search-icon"></i>
+<input type="text" placeholder="Platformda bilgi ara...">
+</div>
+</div>
+
+<div class="header-right">
+<button type="button" id="langToggleBtn" class="lang-switch-btn" title="Dil Değiştir / Switch Language">
+<i class="fa-solid fa-globe"></i>
+<span id="currentLangLabel">TR</span>
+</button>
+<button type="button" class="login-btn" onclick="window.location.href='login.html'" id="mainLoginBtn">
+<i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="loginBtn">Giriş Yap</span>
+</button>
+</div>
+</header>
+
+<!-- Ana Gövde -->
+<div class="main-container">
+
+<!-- Sol Yan Menü (Ayarlar) -->
+<aside class="settings-sidebar" id="sidebar">
+<h2><i class="fa-solid fa-sliders"></i> <span data-i18n="settingsTitle">Ayarlar</span></h2>
+<ul>
+<li id="openProfileSettings"><i class="fa-solid fa-id-card"></i> <span data-i18n="profileSettings">Profil Ayarları</span></li>
+<li>
+<i class="fa-solid fa-palette"></i> <span data-i18n="themeOptions">Tema Seçenekleri</span>
+<ul class="theme-options">
+<li id="lightModeBtn"><i class="fa-regular fa-sun"></i> <span data-i18n="lightMode">Açık Mod</span></li>
+<li id="darkModeBtn"><i class="fa-regular fa-moon"></i> <span data-i18n="darkMode">Koyu Mod</span></li>
+</ul>
+</li>
+<li id="openPrivacyBtn"><i class="fa-solid fa-shield-halved"></i> <span data-i18n="privacyControl">Gizlilik ve Veri Kontrolü</span></li>
+<li id="logoutBtn"><i class="fa-solid fa-power-off"></i> <span data-i18n="logoutBtn">Çıkış Yap</span></li>
+</ul>
+</aside>
+
+<!-- ORTA PANEL: Büyük 3D Diş & İmplant Modeli Alanı -->
+<main class="left-panel">
+<div class="center-3d-wrapper">
+<div class="center-3d-header">
+<div>
+<h3><i class="fa-solid fa-cube"></i> <span data-i18n="panel3dTitle">3D Diş & İmplant İnceleme Alanı</span></h3>
+<span style="font-size: 13px; color: #64748b;" data-i18n="panel3dSubtitle">Modeli döndürmek, incelemek ve simülasyonu görmek için fare ile sürükleyin</span>
+</div>
+</div>
+
+<div class="iframe-container">
+<iframe
+src="https://implant-wise-ai-dental-platform.vercel.app/"
+class="center-model-iframe"
+title="3D İmplant Modeli"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+allowfullscreen>
+</iframe>
+</div>
+</div>
+</main>
+
+<!-- Sağ Panel: Yapay Zeka Asistanı -->
+<aside class="right-panel" id="rightPanel">
+<div class="right-panel-header">
+<span><i class="fa-solid fa-robot"></i> <span data-i18n="aiAssistantTitle">Yapay Zeka Asistanı</span></span>
+<i class="fa-solid fa-arrow-right-to-bracket arrow-icon" id="togglePanelBtn"></i>
+</div>
+
+<div class="chat-history" id="chatHistory">
+<div class="message ai-message" data-i18n="aiWelcomeMsg">
+Merhaba! Ben diş sağlığı yapay zeka asistanınızım. İmplantlar hakkında ne öğrenmek istersiniz?
+</div>
+</div>
+
+<div class="ai-search-wrapper">
+<input type="text" placeholder="Yapay zekaya sorun..." id="aiInput">
+<button type="button" id="aiSendBtn"><i class="fa-solid fa-paper-plane"></i></button>
+</div>
+</aside>
+
+</div>
+
+<!-- YÖNETİCİ KONTROL PANELİ (ADMIN DASHBOARD) MODALI -->
+<div id="adminDashboardModal" class="modal-overlay edu-fullscreen-modal">
+    <div class="modal-content edu-fullscreen-box">
+        <div class="modal-header" style="background: #1e1b4b; color: #fff;">
+            <h2><i class="fa-solid fa-user-shield"></i> Proje Yöneticisi Kontrol Merkezi (Tüm Sistem Verileri)</h2>
+            <div>
+                <button type="button" id="refreshAdminDataBtn" style="background:#4f46e5; color:#fff; border:none; padding:8px 14px; border-radius:8px; cursor:pointer; margin-right:10px;">
+                    <i class="fa-solid fa-rotate"></i> Verileri Yenile
                 </button>
-
-                <div class="mode-switch" role="group" data-i18n-label="modeLabel" aria-label="Anlatım modu">
-                    <button type="button" class="mode-btn is-active" data-mode="patient" id="modePatientBtn" aria-pressed="true">
-                        <i class="fa-solid fa-user-check" aria-hidden="true"></i>
-                        <span data-i18n="modePatient">Hasta Modu</span>
-                    </button>
-                    <button type="button" class="mode-btn" data-mode="clinical" id="modeClinicalBtn" aria-pressed="false">
-                        <i class="fa-solid fa-stethoscope" aria-hidden="true"></i>
-                        <span data-i18n="modeClinical">Klinik &amp; Öğrenci</span>
-                    </button>
-                </div>
-
-                <button type="button" id="langToggleBtn" class="text-btn" data-i18n-label="langLabel" aria-label="Dili değiştir">
-                    <i class="fa-solid fa-globe" aria-hidden="true"></i>
-                    <span id="currentLangLabel">TR</span>
-                </button>
-
-                <button type="button" id="themeToggleBtn" class="icon-btn" data-i18n-label="themeLabel" aria-label="Temayı değiştir">
-                    <i class="fa-regular fa-moon" id="themeIcon" aria-hidden="true"></i>
-                </button>
-
-                <div class="profile-container" id="profileContainer" hidden>
-                    <button type="button" class="profile-circle" id="profileBtn" aria-haspopup="true" aria-expanded="false" data-i18n-label="profileLabel" aria-label="Kullanıcı menüsü">
-                        <i class="fa-solid fa-user" id="headerUserIcon" aria-hidden="true"></i>
-                        <img id="headerUserAvatar" src="" alt="" hidden>
-                    </button>
-                    <div class="profile-dropdown" id="profileDropdown">
-                        <div class="user-info">
-                            <strong id="dropdownUserName" data-i18n="defaultUserName">Kullanıcı Adı</strong>
-                            <span id="dropdownUserEmail"></span>
-                        </div>
-                        <ul>
-                            <li><button type="button" id="openProfileSettingsFromDropdown"><i class="fa-solid fa-gear" aria-hidden="true"></i> <span data-i18n="accountSettings">Hesap Ayarları</span></button></li>
-                            <li><button type="button" id="openPrivacyFromDropdown"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> <span data-i18n="privacyControl">Gizlilik ve Veri Kontrolü</span></button></li>
-                            <li><button type="button" id="dropdownLogoutBtn" class="danger-item"><i class="fa-solid fa-power-off" aria-hidden="true"></i> <span data-i18n="logoutBtn">Çıkış Yap</span></button></li>
-                        </ul>
-                    </div>
-                </div>
-
-                <a href="login.html" class="login-btn" id="mainLoginBtn">
-                    <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> <span data-i18n="loginBtn">Giriş Yap</span>
-                </a>
-
-                <button type="button" id="menuToggle" class="icon-btn menu-toggle" aria-expanded="false" aria-controls="mainNav" data-i18n-label="menuLabel" aria-label="Menü">
-                    <i class="fa-solid fa-bars" id="menuIcon" aria-hidden="true"></i>
-                </button>
+                <button type="button" class="close-modal" id="closeAdminDashboardModal" style="color:#fff;">&times;</button>
             </div>
         </div>
-    </header>
-
-    <main id="top">
-        <noscript><p class="noscript-note">Bu sayfanın kartları ve 3D modeli için JavaScript gerekir.</p></noscript>
-
-        <!-- Giriş: başlık + dönen gerçek implant modeli -->
-        <section class="hero" aria-labelledby="heroTitle">
-            <div class="container hero-grid">
-                <div class="hero-copy">
-                    <h1 id="heroTitle" class="hero-title" data-i18n="heroTitle">İmplantı üç boyutta, parça parça inceleyin</h1>
-                    <p class="hero-subtitle" data-i18n="heroSubtitle">Gövde geometrilerini, bağlantı tiplerini ve klinik sistemleri etkileşimli modeller üzerinde karşılaştırın. Her kavram hem hasta hem klinik diliyle anlatılır.</p>
-                    <div class="hero-actions">
-                        <a href="#atlas-section" class="btn btn-primary">
-                            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
-                            <span data-i18n="educationCards">Eğitim Kartları</span>
-                        </a>
-                        <button type="button" id="heroOpenAiBtn" class="btn btn-quiet">
-                            <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
-                            <span data-i18n="heroCtaAi">Asistana sor</span>
-                        </button>
-                    </div>
+        <div class="modal-body edu-fullscreen-body" style="background: #ffffff;">
+            <!-- Özet İstatistik Kartları -->
+            <div class="admin-stat-grid">
+                <div class="admin-stat-card">
+                    <h3 id="admStatHasta">0</h3>
+                    <span>Toplam Kayıtlı Hasta</span>
                 </div>
-
-                <figure class="hero-stage">
-                    <div class="hero-stage-canvas" id="heroStage" tabindex="0" role="img" aria-label="3D implant modeli"></div>
-                    <ul class="hero-parts">
-                        <li data-i18n="heroPartCrown">Kron</li>
-                        <li data-i18n="heroPartAbutment">Dayanak (abutment)</li>
-                        <li data-i18n="heroPartFixture">İmplant gövdesi</li>
-                    </ul>
-                    <figcaption data-i18n="heroStageCaption">Tek diş implantı örneği. Sürükleyerek döndürün.</figcaption>
-                </figure>
-            </div>
-        </section>
-
-        <!-- Bölüm: harici 3D simülasyon -->
-        <section id="simulation-section" class="sim-band" data-section-key="navSimulation" aria-labelledby="simTitle">
-            <div class="container">
-                <div class="sim-head">
-                    <div>
-                        <h2 id="simTitle" data-i18n="panel3dTitle">3D diş ve implant inceleme alanı</h2>
-                        <p data-i18n="panel3dSubtitle">Modeli döndürmek, incelemek ve simülasyonu görmek için fare ile sürükleyin</p>
-                    </div>
-                    <div class="sim-tools">
-                        <button type="button" id="simFullscreenBtn" class="tool-btn">
-                            <i class="fa-solid fa-expand" id="simFullscreenIcon" aria-hidden="true"></i>
-                            <span id="simFullscreenText" data-i18n="simFullscreen">Tam ekran</span>
-                        </button>
-                        <a id="simOpenNew" class="tool-btn" href="https://implant-wise-ai-dental-platform.vercel.app/" target="_blank" rel="noopener noreferrer">
-                            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                            <span data-i18n="simOpenNew">Yeni sekmede aç</span>
-                        </a>
-                    </div>
+                <div class="admin-stat-card">
+                    <h3 id="admStatAnaliz">0</h3>
+                    <span>Yapılan KDM Analizi</span>
                 </div>
-
-                <div class="sim-frame" id="simFrame">
-                    <div class="sim-loading" id="simLoading" role="status">
-                        <span class="spinner" aria-hidden="true"></span>
-                        <span data-i18n="simLoading">3D model yükleniyor</span>
-                    </div>
-                    <p class="sim-slow" id="simSlow" hidden data-i18n="simSlow">Model geç yükleniyor. Bağlantınızı kontrol edin ya da yeni sekmede açın.</p>
-                    <iframe id="implantSimIframe" title="3D Diş &amp; İmplant Simülasyonu" loading="lazy" allow="fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+                <div class="admin-stat-card">
+                    <h3 id="admStatOrtRisk">0</h3>
+                    <span>Ortalama Risk Puanı</span>
+                </div>
+                <div class="admin-stat-card">
+                    <h3 id="admStatYuksekRisk" style="color:#dc2626;">0</h3>
+                    <span>Yüksek Riskli / Ertelenen Vaka</span>
+                </div>
+                <div class="admin-stat-card">
+                    <h3 id="admStatKullanici" style="color:#4338ca;">0</h3>
+                    <span>Kayıtlı Sistem Kullanıcısı</span>
                 </div>
             </div>
-        </section>
 
-        <!-- Bölüm: eğitim kartları -->
-        <section id="atlas-section" class="atlas" data-section-key="educationCards" aria-labelledby="atlasTitle">
-            <div class="container">
-                <div class="atlas-head">
-                    <div class="atlas-titles">
-                        <h2 id="atlasTitle" class="section-title" data-i18n="eduModalTitle">İmplant Eğitim Kartları</h2>
-                        <p class="section-desc" data-i18n="eduIntroNote">Kavramlar, anatomik kategoriler, geometriler, bağlantı arayüzleri ve klinik sistemler için 3 boyutlu görsel destekli bilgilendirme kartları.</p>
-                    </div>
-                    <div class="atlas-search">
-                        <label for="atlasSearchInput" class="sr-only" data-i18n="searchCardsLabel">Kartlarda ara</label>
-                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                        <input type="search" id="atlasSearchInput" placeholder="Kartlarda ara (ör: sinüs, konik, kafes, Straumann)" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="atlasSearchResults" aria-autocomplete="list">
-                        <div id="atlasSearchResults" class="search-results" role="listbox"></div>
-                    </div>
-                </div>
-
-                <div class="edu-tabs" id="eduTabs" role="tablist" data-i18n-label="tabsLabel" aria-label="Kart kategorileri"></div>
-                <div id="eduPanels"></div>
+            <!-- 1. Tablo: Tüm Hastalar ve KDM Analizleri -->
+            <h3 style="color:#0f766e; border-bottom:2px solid #e2e8f0; padding-bottom:8px;">
+                <i class="fa-solid fa-hospital-user"></i> Tüm Hasta Kayıtları ve KDM İmplant Önerileri
+            </h3>
+            <div style="overflow-x:auto;">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Hasta Adı Soyadı</th>
+                            <th>Yaş</th>
+                            <th>Kemik Tipi</th>
+                            <th>Sigara</th>
+                            <th>Önerilen İmplant / Karar</th>
+                            <th>Risk Puanı</th>
+                            <th>İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminPatientsTbody">
+                        <tr><td colspan="8">Veriler yükleniyor...</td></tr>
+                    </tbody>
+                </table>
             </div>
-        </section>
 
-        <!-- Bölüm: rehber (mod'a göre içerik) -->
-        <section id="guide-section" class="guide" data-section-key="navGuide" aria-labelledby="guideTitle">
-            <div class="container">
-                <div class="atlas-head">
-                    <div class="atlas-titles">
-                        <h2 id="guideTitle" class="section-title" data-guide="title">Rehber</h2>
-                        <p class="section-desc" data-guide="desc"></p>
-                    </div>
-                </div>
-                <div id="guidePatient" class="guide-grid"></div>
-                <div id="guideClinical" class="guide-grid" hidden></div>
-                <p class="guide-disclaimer" data-guide="disclaimer"></p>
-            </div>
-        </section>
-
-        <!-- Bölüm: sağlık profili -->
-        <section id="health-section" class="health" data-section-key="navHealth" aria-labelledby="healthTitle">
-            <div class="container health-grid">
-                <div class="health-main">
-                    <div class="health-head">
-                        <div>
-                            <h2 id="healthTitle" class="section-title" data-i18n="healthSectionTitle">Sağlık ve diş durumunuz</h2>
-                            <p class="section-desc" data-i18n="healthBannerSub">Birkaç bilgiyi bu tarayıcıya kaydedin.</p>
-                        </div>
-                        <button type="button" id="openProfileSettings" class="btn btn-quiet btn-sm" hidden>
-                            <i class="fa-solid fa-id-card" aria-hidden="true"></i> <span data-i18n="profileSettings">Profil Ayarları</span>
-                        </button>
-                    </div>
-
-                    <form id="inlineHealthForm" class="health-form" novalidate>
-                        <div class="field">
-                            <label for="inlineAge" data-i18n="labelAge">Yaşınız</label>
-                            <input type="number" id="inlineAge" min="1" max="120" inputmode="numeric" placeholder="Örn: 35">
-                        </div>
-                        <div class="field">
-                            <label for="inlineMissingTeeth" data-i18n="labelMissingTeeth">Eksik dişiniz var mı?</label>
-                            <select id="inlineMissingTeeth">
-                                <option value="Belirtilmedi" data-i18n="optNotSpecified">Seçmek İstemiyorum</option>
-                                <option value="Yok" data-i18n="optMissingNone">Hayır, yok</option>
-                                <option value="1-2 Diş" data-i18n="optMissing1to2">1 veya 2 adet eksik</option>
-                                <option value="3 ve daha fazla" data-i18n="optMissing3Plus">3 ve daha fazla eksik</option>
-                                <option value="Tam dişsizlik" data-i18n="optMissingFull">Tam dişsizlik</option>
-                            </select>
-                        </div>
-                        <div class="field">
-                            <label for="inlineChronicSelect" data-i18n="labelChronicDisease">Kronik bir rahatsızlığınız var mı?</label>
-                            <select id="inlineChronicSelect">
-                                <option value="Belirtilmedi" data-i18n="optNotSpecified">Seçmek İstemiyorum</option>
-                                <option value="Yok" data-i18n="optChronicNone">Hayır, yok</option>
-                                <option value="Var" data-i18n="optChronicYes">Evet, var</option>
-                            </select>
-                        </div>
-                        <div class="field" id="inlineChronicDetailWrap" hidden>
-                            <label for="inlineChronicDetail" data-i18n="labelChronicDetail">Rahatsızlığınızı belirtiniz</label>
-                            <input type="text" id="inlineChronicDetail" maxlength="120" placeholder="Rahatsızlığınızı buraya yazınız">
-                        </div>
-                        <div class="field">
-                            <label for="inlineSmoking" data-i18n="labelSmoking">Sigara kullanıyor musunuz?</label>
-                            <select id="inlineSmoking">
-                                <option value="Belirtilmedi" data-i18n="optNotSpecified">Seçmek İstemiyorum</option>
-                                <option value="Kullanmıyorum" data-i18n="optSmokeNo">Kullanmıyorum</option>
-                                <option value="Kullanıyorum" data-i18n="optSmokeYes">Kullanıyorum</option>
-                            </select>
-                        </div>
-
-                        <label class="consent field-wide">
-                            <input type="checkbox" id="inlineConsent">
-                            <span data-i18n="consentLabel">Sağlık bilgilerimin bu tarayıcıda yerel olarak saklanmasına açık rıza veriyorum.</span>
-                        </label>
-
-                        <div class="form-actions field-wide">
-                            <button type="submit" class="btn btn-primary" data-i18n="saveChangesBtn">Değişiklikleri Kaydet</button>
-                            <p id="healthStatus" class="form-status" role="status" aria-live="polite"></p>
-                        </div>
-                    </form>
-                </div>
-
-                <aside class="insights" aria-labelledby="insightsTitle">
-                    <h3 id="insightsTitle" data-i18n="insightsTitle">Durumunuza göre genel notlar</h3>
-                    <div id="healthInsights" aria-live="polite"></div>
-                </aside>
-            </div>
-        </section>
-    </main>
-
-    <footer id="footer-section" class="site-footer" data-section-key="navPrivacy">
-        <div class="container footer-grid">
-            <div class="footer-brand">
-                <strong data-i18n="pageTitle">İmplant Bilgi Platformu</strong>
-                <p data-i18n="footerDisclaimer">Bu platformdaki 3D simülasyonlar ve klinik eğitim kartları yalnızca bilgilendirme amaçlıdır; muayene ve teşhisin yerine geçmez.</p>
-                <p data-i18n="footerBrandNote">Marka adları yalnızca eğitim amaçlı örnek olarak anılır.</p>
-            </div>
-            <div class="footer-controls">
-                <h2 class="footer-heading" data-i18n="privacyControl">Gizlilik ve Veri Kontrolü</h2>
-                <div class="footer-btn-row">
-                    <button type="button" id="openPrivacyBtn" class="foot-btn">
-                        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> <span data-i18n="privacyControl">Gizlilik ve Veri Kontrolü</span>
-                    </button>
-                    <button type="button" id="footerClearChatBtn" class="foot-btn">
-                        <i class="fa-solid fa-broom" aria-hidden="true"></i> <span data-i18n="clearChatBtn">Sohbet Geçmişini Temizle</span>
-                    </button>
-                    <button type="button" id="logoutBtn" class="foot-btn danger" hidden>
-                        <i class="fa-solid fa-power-off" aria-hidden="true"></i> <span data-i18n="logoutBtn">Çıkış Yap</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Asistan -->
-    <div class="ai-root" id="aiFloatingWidget">
-        <section class="ai-window" id="aiChatWindow" aria-hidden="true" aria-labelledby="aiTitle">
-            <header class="ai-head">
-                <div class="ai-head-titles">
-                    <strong id="aiTitle" data-i18n="aiAssistantTitle">Asistan</strong>
-                    <span id="aiContextBadge" class="ai-context-badge"></span>
-                </div>
-                <div class="ai-head-actions">
-                    <button type="button" id="aiFullscreenBtn" class="ai-icon-btn" aria-label="Tam ekran"><i class="fa-solid fa-expand" id="aiFullscreenIcon" aria-hidden="true"></i></button>
-                    <button type="button" id="closeAiWindowBtn" class="ai-icon-btn" data-i18n-label="closeLabel" aria-label="Kapat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-                </div>
-            </header>
-            <p class="ai-disclosure" data-i18n="aiDisclosure">Yapay zeka destekli eğitim asistanı. Tanı veya tedavi önerisi vermez.</p>
-            <div class="ai-context-bar">
-                <button type="button" id="aiSummarizeBtn" class="ai-summarize-btn">
-                    <i class="fa-solid fa-list-ul" aria-hidden="true"></i>
-                    <span id="aiSummarizeText" data-i18n="summarizeSection">Bu bölümü özetle</span>
-                </button>
-            </div>
-            <div class="ai-body" id="chatHistory" role="log" aria-live="polite">
-                <div class="message ai-message" data-i18n="aiWelcomeMsg"></div>
-            </div>
-            <div class="ai-foot">
-                <div class="ai-quick">
-                    <button type="button" id="aiQuickToggle" class="ai-quick-toggle" aria-expanded="false" aria-controls="aiQuickChips">
-                        <span id="aiQuickLabel" data-i18n="aiQuickLabel">Örnek sorular</span>
-                        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-                    </button>
-                    <div class="ai-quick-chips" id="aiQuickChips" hidden></div>
-                </div>
-                <form class="ai-form" id="aiForm">
-                    <label for="aiInput" class="sr-only" data-i18n="aiInputLabel">Sorunuzu yazın</label>
-                    <input type="text" id="aiInput" placeholder="Yapay zekaya sorun..." autocomplete="off" maxlength="500">
-                    <button type="submit" id="aiSendBtn" aria-label="Gönder"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
-                </form>
-            </div>
-        </section>
-
-        <button type="button" id="aiFabBtn" class="ai-fab" aria-expanded="false" aria-controls="aiChatWindow">
-            <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
-            <span data-i18n="aiFabLabel">Asistana sor</span>
-        </button>
-    </div>
-
-    <!-- Profil ayarları -->
-    <div id="profileModal" class="modal-overlay" hidden>
-        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
-            <div class="modal-head">
-                <h2 id="profileModalTitle" data-i18n="profileModalTitle">Profil Ayarları</h2>
-                <button type="button" class="ai-icon-btn modal-close" id="closeProfileModal" data-i18n-label="closeLabel" aria-label="Kapat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-            </div>
-            <div class="modal-body">
-                <div class="avatar-row">
-                    <div class="avatar-preview">
-                        <i class="fa-solid fa-user" id="defaultAvatarIcon" aria-hidden="true"></i>
-                        <img id="profileAvatarImg" src="" alt="" hidden>
-                    </div>
-                    <label for="avatarUpload" class="btn btn-quiet btn-sm" data-i18n="uploadPhotoBtn">Fotoğraf Yükle</label>
-                    <input type="file" id="avatarUpload" accept="image/*" class="sr-only">
-                </div>
-
-                <form id="profileUpdateForm" novalidate>
-                    <div class="form-grid-2">
-                        <div class="field"><label for="updateName" data-i18n="labelName">İsim Soyisim</label><input type="text" id="updateName" required autocomplete="name"></div>
-                        <div class="field"><label for="updateEmail" data-i18n="labelEmail">E-posta Adresi</label><input type="email" id="updateEmail" required autocomplete="email"></div>
-                        <div class="field"><label for="updateRole" data-i18n="labelRole">Mevcut Rol</label><input type="text" id="updateRole" disabled></div>
-                        <div class="field"><label for="updatePassword" data-i18n="labelNewPassword">Yeni Şifre (İsteğe Bağlı)</label><input type="password" id="updatePassword" autocomplete="new-password" minlength="8" placeholder="Değiştirmek istemiyorsanız boş bırakın"></div>
-                    </div>
-
-                    <h3 class="modal-subhead" data-i18n="healthSectionTitle">Sağlık ve diş durumunuz</h3>
-
-                    <div class="form-grid-2">
-                        <div class="field"><label for="updateAge" data-i18n="labelAge">Yaşınız</label><input type="number" id="updateAge" min="1" max="120" inputmode="numeric"></div>
-                        <div class="field">
-                            <label for="updateMissingTeeth" data-i18n="labelMissingTeeth">Eksik dişiniz var mı?</label>
-                            <select id="updateMissingTeeth">
-                                <option value="Belirtilmedi" data-i18n="optNotSpecified">Seçmek İstemiyorum</option>
-                                <option value="Yok" data-i18n="optMissingNone">Hayır, yok</option>
-                                <option value="1-2 Diş" data-i18n="optMissing1to2">1 veya 2 adet eksik</option>
-                                <option value="3 ve daha fazla" data-i18n="optMissing3Plus">3 ve daha fazla eksik</option>
-                                <option value="Tam dişsizlik" data-i18n="optMissingFull">Tam dişsizlik</option>
-                            </select>
-                        </div>
-                        <div class="field">
-                            <label for="updateChronicDiseaseSelect" data-i18n="labelChronicDisease">Kronik bir rahatsızlığınız var mı?</label>
-                            <select id="updateChronicDiseaseSelect">
-                                <option value="Belirtilmedi" data-i18n="optNotSpecified">Seçmek İstemiyorum</option>
-                                <option value="Yok" data-i18n="optChronicNone">Hayır, yok</option>
-                                <option value="Var" data-i18n="optChronicYes">Evet, var</option>
-                            </select>
-                        </div>
-                        <div class="field" id="chronicDiseaseDetailGroup" hidden>
-                            <label for="updateChronicDiseaseDetail" data-i18n="labelChronicDetail">Rahatsızlığınızı belirtiniz</label>
-                            <input type="text" id="updateChronicDiseaseDetail" maxlength="120">
-                        </div>
-                        <div class="field">
-                            <label for="updateSmoking" data-i18n="labelSmoking">Sigara kullanıyor musunuz?</label>
-                            <select id="updateSmoking">
-                                <option value="Belirtilmedi" data-i18n="optNotSpecified">Seçmek İstemiyorum</option>
-                                <option value="Kullanmıyorum" data-i18n="optSmokeNo">Kullanmıyorum</option>
-                                <option value="Kullanıyorum" data-i18n="optSmokeYes">Kullanıyorum</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <label class="consent">
-                        <input type="checkbox" id="updateConsent">
-                        <span data-i18n="consentLabel">Açık rıza</span>
-                    </label>
-
-                    <button type="submit" class="btn btn-primary full-width" data-i18n="saveChangesBtn">Değişiklikleri Kaydet</button>
-                    <p id="profileStatus" class="form-status" role="status" aria-live="polite"></p>
-                </form>
+            <!-- 2. Tablo: Sistemdeki Tüm Kullanıcılar ve Rolleri -->
+            <h3 style="color:#4338ca; border-bottom:2px solid #e2e8f0; padding-bottom:8px; margin-top:24px;">
+                <i class="fa-solid fa-users-gear"></i> Sistem Kullanıcıları ve Rol Dağılımı
+            </h3>
+            <div style="overflow-x:auto;">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Ad Soyad</th>
+                            <th>E-posta</th>
+                            <th>Rol</th>
+                            <th>İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminUsersTbody">
+                        <tr><td colspan="5">Veriler yükleniyor...</td></tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
+</div>
 
-    <!-- Gizlilik ve veri kontrolü -->
-    <div id="privacyModal" class="modal-overlay" hidden>
-        <div class="modal modal-narrow" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
-            <div class="modal-head">
-                <h2 id="privacyModalTitle" data-i18n="privacyControl">Gizlilik ve Veri Kontrolü</h2>
-                <button type="button" class="ai-icon-btn modal-close" id="closePrivacyModal" data-i18n-label="closeLabel" aria-label="Kapat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+<!-- Profil Ayarları Modalı -->
+<div id="profileModal" class="modal-overlay">
+<div class="modal-content">
+<div class="modal-header">
+<h2 data-i18n="profileModalTitle">Profil Ayarları</h2>
+<button type="button" class="close-modal" id="closeProfileModal">&times;</button>
+</div>
+<div class="modal-body">
+
+<div class="profile-avatar-upload">
+<div class="avatar-preview" id="avatarPreviewContainer">
+<i class="fa-solid fa-user" id="defaultAvatarIcon"></i>
+<img id="profileAvatarImg" src="" alt="Profil" style="display:none; width:100%; height:100%; border-radius:50%; object-fit:cover;">
+</div>
+<label for="avatarUpload" class="upload-btn" data-i18n="uploadPhotoBtn">Fotoğraf Yükle</label>
+<input type="file" id="avatarUpload" accept="image/*" style="display: none;">
+</div>
+
+<form id="profileUpdateForm">
+<div class="input-group">
+<label data-i18n="labelName">İsim Soyisim</label>
+<input type="text" id="updateName" required>
+</div>
+<div class="input-group">
+<label data-i18n="labelEmail">E-posta Adresi</label>
+<input type="email" id="updateEmail" required>
+</div>
+<div class="input-group">
+<label data-i18n="labelRole">Mevcut Rol</label>
+<input type="text" id="updateRole" disabled>
+</div>
+<div class="input-group">
+<label data-i18n="labelNewPassword">Yeni Şifre (İsteğe Bağlı)</label>
+<input type="password" id="updatePassword" placeholder="Değiştirmek istemiyorsanız boş bırakın">
+</div>
+
+<div style="margin-top: 25px; margin-bottom: 15px;">
+<h3 style="color: var(--primary-color); border-bottom: 1px solid var(--border-color); padding-bottom: 8px; font-size: 15px;" data-i18n="healthSectionTitle">Sağlık & Diş Durumunuz</h3>
+</div>
+
+<div class="input-group">
+<label data-i18n="labelAge">Yaşınız</label>
+<input type="number" id="updateAge" min="1" max="120" placeholder="Yaşınızı yazınız (Örn: 35)">
+</div>
+
+<div class="input-group">
+<label data-i18n="labelMissingTeeth">Eksik dişiniz var mı?</label>
+<select id="updateMissingTeeth">
+<option value="Belirtilmedi" data-i18n="optNotSpecified">Seçmek İstemiyorum</option>
+<option value="Yok" data-i18n="optMissingNone">Hayır, yok</option>
+<option value="1-2 Diş" data-i18n="optMissing1to2">1 veya 2 adet eksik</option>
+<option value="3 ve daha fazla" data-i18n="optMissing3Plus">3 ve daha fazla eksik</option>
+<option value="Tam dişsizlik" data-i18n="optMissingFull">Tam dişsizlik (Hiç dişim yok)</option>
+</select>
+</div>
+
+<div class="input-group">
+<label data-i18n="labelChronicDisease">Kronik bir rahatsızlığınız var mı?</label>
+<select id="updateChronicDiseaseSelect">
+<option value="Belirtilmedi" data-i18n="optNotSpecified">Seçmek İstemiyorum</option>
+<option value="Yok" data-i18n="optChronicNone">Hayır, yok</option>
+<option value="Var" data-i18n="optChronicYes">Evet, var</option>
+</select>
+</div>
+
+<div class="input-group" id="chronicDiseaseDetailGroup" style="display: none;">
+<label data-i18n="labelChronicDetail">Lütfen rahatsızlığınızı belirtiniz (Diyabet, Tansiyon vb.):</label>
+<input type="text" id="updateChronicDiseaseDetail" placeholder="Rahatsızlığınızı buraya yazınız">
+</div>
+
+<div class="input-group">
+<label data-i18n="labelSmoking">Sigara kullanıyor musunuz?</label>
+<select id="updateSmoking">
+<option value="Belirtilmedi" data-i18n="optNotSpecified">Seçmek İstemiyorum</option>
+<option value="Kullanmıyorum" data-i18n="optSmokeNo">Kullanmıyorum</option>
+<option value="Kullanıyorum" data-i18n="optSmokeYes">Kullanıyorum</option>
+</select>
+</div>
+
+<button type="submit" class="submit-btn" data-i18n="saveChangesBtn">Değişiklikleri Kaydet</button>
+</form>
+</div>
+</div>
+</div>
+
+<!-- EĞİTİM KARTLARI MODALI -->
+<div id="eduModal" class="modal-overlay edu-fullscreen-modal">
+    <div class="modal-content edu-fullscreen-box">
+        <div class="modal-header">
+            <h2><i class="fa-solid fa-layer-group"></i> <span data-i18n="eduModalTitle">İmplant Eğitim Kartları</span></h2>
+            <button type="button" class="close-modal" id="closeEduModal">&times;</button>
+        </div>
+        <div class="modal-body edu-fullscreen-body">
+            <p class="edu-intro-text" data-i18n="eduIntroNote">
+                Güncel 3D implant simülasyonundaki anatomik kategoriler, geometriler, bağlantı arayüzleri ve klinik sistemler için bilgilendirme kartlarıdır.
+            </p>
+
+            <div class="edu-tabs" role="tablist">
+                <button type="button" class="edu-tab-btn active" data-tab="eduTab0" data-i18n="eduCat0Title">1. Anatomik & Yapısal Kategoriler (3 Kart)</button>
+                <button type="button" class="edu-tab-btn" data-tab="eduTab1" data-i18n="eduCat1Title">2. 3D İmplant Geometrileri (5 Form)</button>
+                <button type="button" class="edu-tab-btn" data-tab="eduTab2" data-i18n="eduCat2Title">3. Parça Sayısı, Bağlantı Arayüzü ve Klinik Sistem (3 Kart)</button>
             </div>
-            <div class="modal-body prose">
-                <h3 data-i18n="privTitle1">Sağlık verileriniz</h3>
-                <p data-i18n-html="privBody1"></p>
-                <h3 data-i18n="privTitle2">Yapay zeka asistanı</h3>
-                <p data-i18n-html="privBody2"></p>
-                <h3 data-i18n="privTitle3">Verilerinizi silme</h3>
-                <p data-i18n-html="privBody3"></p>
 
-                <h3 class="center-head" data-i18n="privCenterTitle">Veri kontrol merkezi</h3>
-                <div class="data-actions">
-                    <button type="button" id="clearChatHistoryBtn" class="btn btn-quiet full-width"><i class="fa-solid fa-broom" aria-hidden="true"></i> <span data-i18n="privClearChat">Asistan sohbetini temizle</span></button>
-                    <button type="button" id="deleteAccountBtn" class="btn btn-danger full-width"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> <span data-i18n="privDeleteAccount">Verilerimi ve hesabımı sil</span></button>
+            <div id="eduTab0" class="edu-tab-panel active">
+                <div class="edu-card">
+                    <span class="edu-badge" data-i18n="eduCat0Badge">2026 Standart</span>
+                    <h4 data-i18n="c0_t1">1. Kemik İçi (Endosteal) Sistemler</h4>
+                    <p data-i18n="c0_d1">Çene kemiği içine yerleştirilen standart ve modern implant sistemleridir; yeterli kemik hacminde temel rehabilitasyon seçeneğidir.</p>
+                    <small><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c0_u1">Tek diş, parsiyel veya total diş eksikliklerinde yeterli alveoler kemik genişliği ve yüksekliği bulunan vakalarda değerlendirilir.</span></small>
+                </div>
+                <div class="edu-card">
+                    <span class="edu-badge" data-i18n="eduCat0Badge2">CAD/CAM & Niş</span>
+                    <h4 data-i18n="c0_t2">2. Çene Üstü & Özel Kafes Sistemler</h4>
+                    <p data-i18n="c0_d2">Kemik içi yerleştirmenin sınırlı olduğu durumlarda kemik yüzeyi veya özel anatomik planlamalarla desteklenen kafes/kişiye özel sistemlerdir.</p>
+                    <small><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c0_u2">İleri kemik rezorpsiyonu, travma veya rekonstrüksiyon gerektiren seçili anatomik vakalarda hekim değerlendirmesiyle ele alınır.</span></small>
+                </div>
+                <div class="edu-card">
+                    <span class="edu-badge" data-i18n="eduCat0Badge3">Greftsiz All-on-X</span>
+                    <h4 data-i18n="c0_t3">3. Maksiller & Ekstra-Alveoler Sistemler</h4>
+                    <p data-i18n="c0_d3">Üst çene arka bölgede kemik kaybı veya sinüs komşuluğu olan vakalarda alternatif anatomik tutunma noktalarına yönelen yaklaşımlardır.</p>
+                    <small><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c0_u3">İleri maksiller kemik kaybı ve sinüs pnömatizasyonu bulunan tam veya geniş dişsizlik vakalarında değerlendirilir.</span></small>
+                </div>
+            </div>
+
+            <div id="eduTab1" class="edu-tab-panel">
+                <div class="edu-card">
+                    <span class="edu-badge" data-i18n="eduCat1Badge">3D Geometri</span>
+                    <h4 data-i18n="c1_t1">Kök Formlu Konik (Tapered) İmplant</h4>
+                    <p data-i18n="c1_d1">Apikale doğru daralan gövde yapısıyla yüksek primer stabilite ve kök anatomisine uyum sunan tasarımdır.</p>
+                    <small><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c1_u1">Çekim sonrası soketlere veya immediat yükleme planlanan uygun kemik yataklarında tercih edilir.</span></small>
+                </div>
+                <div class="edu-card">
+                    <span class="edu-badge" data-i18n="eduCat1Badge">3D Geometri</span>
+                    <h4 data-i18n="c1_t2">Paralel Duvarlı Silindirik İmplant</h4>
+                    <p data-i18n="c1_d2">Boydan uca paralel duvar formu ile yoğun kemikte dengeli yük aktarımı ve stres dağılımı sağlayan klasik geometridir.</p>
+                    <small><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c1_u2">D1-D2 yoğun kortikal kemik yapısına sahip, yeterli yüksekliğe sahip bölgelerde değerlendirilir.</span></small>
+                </div>
+                <div class="edu-card">
+                    <span class="edu-badge" data-i18n="eduCat1Badge">3D Geometri</span>
+                    <h4 data-i18n="c1_t3">Hibrit Gövdeli (Silindirik Boyun + Konik Apeks)</h4>
+                    <p data-i18n="c1_d3">Boyun bölgesinde düşük stres dağılımı, apikal bölgede yüksek mekanik tutunma hedefleyen hibrit formdur.</p>
+                    <small><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c1_u3">Farklı kemik yoğunluklarının bir arada görüldüğü bölgesel diş eksikliklerinde kullanılır.</span></small>
+                </div>
+                <div class="edu-card">
+                    <span class="edu-badge" data-i18n="eduCat1Badge">3D Geometri</span>
+                    <h4 data-i18n="c1_t4">Trabeküler Gözenekli / Yivsiz (Press-Fit & Ceramic)</h4>
+                    <p data-i18n="c1_d4">Gözenekli yüzey mimarisi veya metalsiz seramik/zirkonya yaklaşımıyla doku ve kemik uyumunu hedefleyen seçenektir.</p>
+                    <small><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c1_u4">Estetik öncelikli bölgelerde veya metal hassasiyeti/seramik tercih edilen seçili vakalarda incelenir.</span></small>
+                </div>
+                <div class="edu-card">
+                    <span class="edu-badge" data-i18n="eduCat1Badge">3D Geometri</span>
+                    <h4 data-i18n="c1_t5">Kısa (&lt; 6 mm) ve Mini (&lt; 3.0 mm) İmplantlar</h4>
+                    <p data-i18n="c1_d5">Dikey kemik yüksekliğinin kısıtlı olduğu durumlarda kısa gövde, dar kretlerde ise ince çap sunan çözümlerdir.</p>
+                    <small><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c1_u5">Sinüs/sinir yakınlığı veya kemik rezorpsiyonu nedeniyle dikey mesafenin azaldığı ya da dar aralıklı vakalarda kullanılır.</span></small>
+                </div>
+            </div>
+
+            <div id="eduTab2" class="edu-tab-panel">
+                <div class="edu-card">
+                    <span class="edu-badge" data-i18n="eduCat2Badge">Parça Yapısı</span>
+                    <h4 data-i18n="c2_t1">Tek Parça (Monoblok) ve İki Parçalı (Modüler)</h4>
+                    <p data-i18n="c2_d1">Monoblok sistemlerde gövde ve abutment tek parça iken modüler sistemlerde protez açısı ve restorasyon seçimi esnektir.</p>
+                    <small><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c2_u1">Dar alanlarda tek parça, açılı veya sonradan protez değişimi planlanan vakalarda iki parçalı yapı değerlendirilir.</span></small>
+                </div>
+                <div class="edu-card">
+                    <span class="edu-badge" data-i18n="eduCat2Badge2">Bağlantı Arayüzü</span>
+                    <h4 data-i18n="c2_t2">Internal Hex, External Hex ve Morse Taper</h4>
+                    <p data-i18n="c2_d2">İmplant ile üst yapı arasındaki mekanik kilitlenme ve sızdırmazlık geometrisini belirleyen bağlantı arayüzleridir.</p>
+                    <small><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c2_u2">Protetik restorasyonun stabilitesi, mikro-hareket kontrolü ve doku uyumuna göre hekim tarafından seçilir.</span></small>
+                </div>
+                <div class="edu-card">
+                    <span class="edu-badge" data-i18n="eduCat2Badge3">Klinik Sistem</span>
+                    <h4 data-i18n="c2_t3">Straumann BLX / BLT Roxolid® SLActive®</h4>
+                    <p data-i18n="c2_d3">Yüksek mekanik dayanımlı titanyum-zirkonyum alaşımı (Roxolid) ve hidrofilik yüzey teknolojisi (SLActive) ile öne çıkan klinik sistem örneğidir.</p>
+                    <small><strong data-i18n="indicationLabel">Kullanıldığı durum / hastalık:</strong> <span data-i18n="c2_u3">İmmediat yükleme, dar çaplı implant ihtiyacı veya hızlandırılmış osseointegrasyon hedeflenen uygun vakalarda planlanır.</span></small>
                 </div>
             </div>
         </div>
     </div>
+</div>
 
-    <script>
-        /* aiEndpoint: kendi sunucunuzdaki proxy adresi (ör. "/api/chat"). Boşsa asistan sayfadaki kartlardan yerel yanıt üretir.
-           API anahtarını ASLA bu dosyaya yazmayın. */
-        window.APP_CONFIG = { aiEndpoint: "/api/chat" };
-    </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="content.js"></script>
-    <script src="guide.js"></script>
-    <script src="auth.js"></script>
-    <script src="viewer3d.js"></script>
-    <script src="script.js"></script>
+<!-- GİZLİLİK VE VERİ KONTROL MODALI -->
+<div id="privacyModal" class="modal-overlay">
+<div class="modal-content" style="width: 550px;">
+<div class="modal-header">
+<h2><i class="fa-solid fa-shield-halved"></i> Gizlilik ve Veri Kontrolü</h2>
+<button type="button" class="close-modal" id="closePrivacyModal">&times;</button>
+</div>
+
+<div class="modal-body" style="max-height: 65vh; overflow-y: auto; font-size: 14px; line-height: 1.6; color: var(--text-dark);">
+
+<h3 style="color: var(--primary-color); margin-top: 0;">1. KVKK ve Veri İşleme Politikası</h3>
+<p>İmplant Bilgi Platformu; yaşınız, eksik diş durumunuz ve kronik rahatsızlıklarınız gibi sağlık verilerinizi size yapay zeka destekli, kişiselleştirilmiş doğru bilgiler sunmak amacıyla talep eder.</p>
+
+<h3 style="color: var(--primary-color);">2. Yapay Zeka (Gemini) Gizliliği</h3>
+<p>Sağ paneldeki yapay zeka asistanına ilettiğiniz mesajlar güvenli sunucu üzerinden işlenir. Asistanla olan konuşmalarınızı dilediğiniz an aşağıdan kalıcı olarak temizleyebilirsiniz.</p>
+
+<h3 style="color: var(--primary-color);">3. Unutulma Hakkı</h3>
+<p>Platformumuz "Unutulma Hakkı"na saygı duyar. Aşağıdaki butonları kullanarak tüm verilerinizi, profilinizi ve sohbet geçmişinizi sistemden kalıcı olarak silebilirsiniz.</p>
+
+<hr style="border: none; border-top: 1px solid var(--border-color); margin: 25px 0;">
+
+<h3 style="color: var(--primary-color); margin-top: 0; text-align: center;">Veri Kontrol Merkezi</h3>
+
+<button type="button" id="clearChatHistoryBtn" class="action-btn warning-btn">
+<i class="fa-solid fa-broom"></i> Yapay Zeka Sohbet Geçmişini Temizle
+</button>
+
+<button type="button" id="deleteAccountBtn" class="action-btn danger-btn">
+<i class="fa-solid fa-trash-can"></i> Hesabımı ve Tüm Verilerimi Sil
+</button>
+
+</div>
+</div>
+</div>
+
+<!-- KARAR DESTEK MOTORU (KDM) KLİNİK ANALİZ MODALI -->
+<div id="kdmModal" class="modal-overlay">
+<div class="modal-content" style="width: 780px; max-width: 96vw;">
+<div class="modal-header">
+<h2><i class="fa-solid fa-stethoscope"></i> İmplantWise Hasta Risk & İmplant Seçim Paneli</h2>
+<button type="button" class="close-modal" id="closeKdmModal">&times;</button>
+</div>
+<div class="modal-body" style="max-height: 82vh; overflow-y: auto;">
+<form id="kdmAnalysisForm">
+
+<!-- 1. BÖLÜM: KİMLİK VE ANATOMİK BİLGİLER -->
+<h4 style="margin: 0 0 10px 0; color: #0f766e; border-bottom: 1px solid #cbd5e1; padding-bottom: 6px;">
+1. Hasta Kimlik ve Kemik Ölçü Bilgileri
+</h4>
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;">
+<div class="input-group">
+<label>Hasta Adı Soyadı</label>
+<input type="text" id="kdmFullName" placeholder="Örn: Ayşe Demir" required>
+</div>
+<div class="input-group">
+<label>Yaş</label>
+<input type="number" id="kdmYas" min="18" max="110" value="45" required>
+</div>
+<div class="input-group">
+<label>Cinsiyet</label>
+<select id="kdmCinsiyet">
+<option value="KADIN">Kadın</option>
+<option value="ERKEK">Erkek</option>
+<option value="BELIRTILMEDI" selected>Belirtmek İstemiyorum</option>
+</select>
+</div>
+<div class="input-group">
+<label>Kemik Tipi (D1-D4)</label>
+<select id="kdmKemikTipi">
+<option value="D1">D1 (Çok Yoğun)</option>
+<option value="D2" selected>D2 (İdeal)</option>
+<option value="D3">D3 (Gözenekli)</option>
+<option value="D4">D4 (Yumuşak)</option>
+</select>
+</div>
+<div class="input-group">
+<label>Kemik Genişliği (mm)</label>
+<input type="number" step="0.1" id="kdmGenislik" value="6.5" required>
+</div>
+<div class="input-group">
+<label>Kemik Yüksekliği (mm)</label>
+<input type="number" step="0.1" id="kdmYukseklik" value="12.0" required>
+</div>
+</div>
+
+<!-- 2. BÖLÜM: 10 SEÇENEKLİ KLİNİK ÖNCÜLLER -->
+<h4 style="margin: 18px 0 10px 0; color: #0f766e; border-bottom: 1px solid #cbd5e1; padding-bottom: 6px;">
+2. Sistemik Durum, Alışkanlıklar ve Klinik Öncüller (Size Uygun Olanları İşaretleyin)
+</h4>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #f8fafc; padding: 14px; border-radius: 10px; border: 1px solid #e2e8f0; color: #1e293b; font-size: 14px;">
+
+<label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+<input type="checkbox" id="chkKeyifVerici"> 1. Keyif verici madde kullanımı var
+</label>
+
+<label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+<input type="checkbox" id="chkAlkol"> 2. Alkol kullanımı var
+</label>
+
+<label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+<input type="checkbox" id="chkSigara"> 3. Sigara kullanımı var
+</label>
+
+<label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+<input type="checkbox" id="chkDiyabet"> 4. Şeker hastalığı (Diyabet) var
+</label>
+
+<label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+<input type="checkbox" id="chkHipertansiyon"> 5. Tansiyon / Hipertansiyon var
+</label>
+
+<label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+<input type="checkbox" id="chkKanser"> 6. Kanser geçmişi var
+</label>
+
+<label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+<input type="checkbox" id="chkKemoterapi"> 7. Kemoterapi görüyor / gördü
+</label>
+
+<label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+<input type="checkbox" id="chkRadyoterapi"> 8. Radyoterapi görüyor / gördü
+</label>
+
+<label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight: 600; color: #b45309;">
+<input type="checkbox" id="chkOsteoporoz"> 9. Osteoporoz (Kemik erimesi) var
+</label>
+
+<label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight: 600; color: #0f766e;">
+<input type="checkbox" id="chkIlacVar"> 10. Düzenli kullandığı ilaçlar var (10 kutucuk açılır)
+</label>
+</div>
+
+<!-- Sigara ve Diyabet işaretlenirse açılan alt seçimler -->
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px;">
+<div class="input-group" id="sigaraDetayBox" style="display:none;">
+<label>Sigara Kullanım Yoğunluğu</label>
+<select id="kdmSigaraDetay">
+<option value="AZ">Günde 10 adetten az (AZ)</option>
+<option value="YOGUN">Günde 10 adet ve üzeri (YOĞUN)</option>
+</select>
+</div>
+<div class="input-group" id="diyabetDetayBox" style="display:none;">
+<label>Diyabet Kontrol Durumu</label>
+<select id="kdmDiyabetDetay">
+<option value="KONTROLLU">Kontrollü Diyabet (HbA1c &lt; %7)</option>
+<option value="KONTROLSUZ">Kontrolsüz Diyabet (HbA1c &ge; %8)</option>
+</select>
+</div>
+</div>
+
+<!-- 9. Öncül (Osteoporoz) işaretlenince açılan ZORUNLU yıl girişi -->
+<div id="osteoporozDetayBox" style="display:none; margin-top: 12px; padding: 14px; background: #fffbeb; border: 1px solid #f59e0b; border-radius: 10px;">
+<label style="display:block; font-weight:600; color:#b45309; margin-bottom:6px;">
+Osteoporoz (Kemik Erimesi) Detayı — Zorunlu Alan:
+</label>
+<div class="input-group" style="margin-bottom:0;">
+<label>Kaç yıldır osteoporoz ilacı kullanıyorsunuz? (Hiç kullanmadıysanız 0 yazın)</label>
+<input type="number" step="0.5" min="0" max="60" id="kdmOsteoporozYil" placeholder="Örn: 3">
+</div>
+</div>
+
+<!-- 7. Öncül (Kemoterapi) işaretlenince açılan ZORUNLU detay girişleri -->
+<div id="kemoterapiDetayBox" style="display:none; margin-top: 12px; padding: 14px; background: #fef2f2; border: 1px solid #fca5a5; border-radius: 10px;">
+<label style="display:block; font-weight:600; color:#991b1b; margin-bottom:6px;">
+Kemoterapi Geçmişi Detayı — Zorunlu Alan:
+</label>
+<div style="display: grid; grid-template-columns: 1fr 2fr; gap: 10px;">
+<div class="input-group" style="margin-bottom:0;">
+<label>Kaç yıl önce işlem gördü?</label>
+<input type="number" step="0.5" min="0" max="60" id="kdmKemoterapiYil" placeholder="Örn: 2">
+</div>
+<div class="input-group" style="margin-bottom:0;">
+<label>Vücudun neresinde / hangi bölgede uygulandı?</label>
+<input type="text" id="kdmKemoterapiBolge" placeholder="Örn: Meme, Akciğer, Lenf, Baş-Boyun...">
+</div>
+</div>
+</div>
+
+<!-- 8. Öncül (Radyoterapi) işaretlenince açılan ZORUNLU detay girişleri -->
+<div id="radyoterapiDetayBox" style="display:none; margin-top: 12px; padding: 14px; background: #fef2f2; border: 1px solid #fca5a5; border-radius: 10px;">
+<label style="display:block; font-weight:600; color:#991b1b; margin-bottom:6px;">
+Radyoterapi Geçmişi Detayı — Zorunlu Alan:
+</label>
+<div style="display: grid; grid-template-columns: 1fr 2fr; gap: 10px;">
+<div class="input-group" style="margin-bottom:0;">
+<label>Kaç yıl önce işlem gördü?</label>
+<input type="number" step="0.5" min="0" max="60" id="kdmRadyoterapiYil" placeholder="Örn: 1.5">
+</div>
+<div class="input-group" style="margin-bottom:0;">
+<label>Vücudun neresinde uygulandı? (Baş-boyun/çene bölgesi kritik önem taşır)</label>
+<input type="text" id="kdmRadyoterapiBolge" placeholder="Örn: Baş-boyun, Çene, Boyun, Göğüs...">
+</div>
+</div>
+</div>
+
+<!-- 10. Öncül işaretlenince açılan 10 adet manuel ilaç kutucuğu -->
+<div id="ilaclarContainer" style="display:none; margin-top: 12px; padding: 14px; background: #f0fdf4; border: 1px solid #86efac; border-radius: 10px;">
+<label style="display:block; font-weight:600; color:#166534; margin-bottom:8px;">
+Kullandığınız İlaçları Yazınız (En fazla 10 adet):
+</label>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+<input type="text" class="manuel-ilac-input" placeholder="1. İlaç adı...">
+<input type="text" class="manuel-ilac-input" placeholder="2. İlaç adı...">
+<input type="text" class="manuel-ilac-input" placeholder="3. İlaç adı...">
+<input type="text" class="manuel-ilac-input" placeholder="4. İlaç adı...">
+<input type="text" class="manuel-ilac-input" placeholder="5. İlaç adı...">
+<input type="text" class="manuel-ilac-input" placeholder="6. İlaç adı...">
+<input type="text" class="manuel-ilac-input" placeholder="7. İlaç adı...">
+<input type="text" class="manuel-ilac-input" placeholder="8. İlaç adı...">
+<input type="text" class="manuel-ilac-input" placeholder="9. İlaç adı...">
+<input type="text" class="manuel-ilac-input" placeholder="10. İlaç adı...">
+</div>
+</div>
+
+<!-- 3. BÖLÜM: AĞIZ HİJYENİ SKORU -->
+<h4 style="margin: 18px 0 10px 0; color: #0f766e; border-bottom: 1px solid #cbd5e1; padding-bottom: 6px;">
+3. Ağız Hijyeni Skoru
+</h4>
+<div class="input-group">
+<label>Mevcut Ağız Bakımı ve Plak Skoru</label>
+<select id="kdmHijyen">
+<option value="IYI" selected>Skor 1 - İyi (Düzenli fırçalama, plak/kanama yok)</option>
+<option value="ORTA">Skor 2 - Orta (Hafif plak birikimi mevcut)</option>
+<option value="YETERSIZ">Skor 3 - Yetersiz (Yoğun plak, diş taşı veya diş eti kanaması var)</option>
+</select>
+</div>
+
+<button type="submit" class="submit-btn" style="margin-top: 14px;">
+<i class="fa-solid fa-microchip"></i> Seçimlere Göre Risk Analizi ve İmplant Çeşidini Hesapla
+</button>
+</form>
+
+<!-- KDM SONUÇ EKRANI -->
+<div id="kdmResultBox" style="display:none; margin-top: 20px; padding: 16px; border-radius: 10px; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a;">
+<h3 id="kdmKararBaslik" style="margin-top:0; color:#0f766e;"></h3>
+<p><strong>Risk Puanı / Seviyesi:</strong> <span id="kdmRiskBilgi"></span></p>
+<p><strong>Önerilen İmplant Çeşidi & Boyutu:</strong> <span id="kdmImplantBilgi"></span></p>
+<p><strong>Protetik Planlama:</strong> <span id="kdmProtetikBilgi"></span></p>
+<p><strong>Veritabanı Durumu:</strong> <span id="kdmDbBilgi" style="color:#0369a1;"></span></p>
+<div><strong>Klinik Uyarılar ve Tetiklenen Kurallar:</strong><ul id="kdmUyarilarList" style="margin-top:6px; padding-left:20px;"></ul></div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const token = localStorage.getItem("access_token");
+    const activeUser = JSON.parse(localStorage.getItem("active_user") || "null");
+
+    const openAdminPanelBtn = document.getElementById("openAdminPanelBtn");
+
+    if (token && activeUser) {
+        const userStrong = document.querySelector(".user-info strong");
+        const userSpan = document.querySelector(".user-info span");
+        const loginBtnText = document.querySelector("#mainLoginBtn span");
+        if (userStrong) userStrong.textContent = `${activeUser.name} (${activeUser.role})`;
+        if (userSpan) userSpan.textContent = activeUser.email;
+        if (loginBtnText) loginBtnText.textContent = "Hesap Aktif";
+        const nameInput = document.getElementById("kdmFullName");
+        if (nameInput && activeUser.name) nameInput.value = activeUser.name;
+
+        // Sadece Admin rolü varsa Yönetici Paneli butonunu göster
+        if (activeUser.role === "Admin" && openAdminPanelBtn) {
+            openAdminPanelBtn.style.display = "inline-flex";
+        }
+    }
+
+    const logoutBtn = document.getElementById("logoutBtn");
+    if (logoutBtn) {
+        logoutBtn.addEventListener("click", () => {
+            localStorage.removeItem("access_token");
+            localStorage.removeItem("active_user");
+            window.location.href = "login.html";
+        });
+    }
+
+    // ==========================================
+    // YÖNETİCİ PANELİ (ADMIN DASHBOARD) YÖNETİMİ
+    // ==========================================
+    const adminModal = document.getElementById("adminDashboardModal");
+    const closeAdminModal = document.getElementById("closeAdminDashboardModal");
+    const refreshAdminDataBtn = document.getElementById("refreshAdminDataBtn");
+
+    async function loadAdminDashboardData() {
+        const currentToken = localStorage.getItem("access_token");
+        if (!currentToken) return;
+
+        try {
+            const res = await fetch("/klinik/admin/overview", {
+                headers: { "Authorization": "Bearer " + currentToken }
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                alert(data.detail || "Yönetici verileri alınamadı.");
+                return;
+            }
+
+            // İstatistikleri doldur
+            document.getElementById("admStatHasta").textContent = data.istatistikler.toplam_hasta;
+            document.getElementById("admStatAnaliz").textContent = data.istatistikler.toplam_analiz;
+            document.getElementById("admStatOrtRisk").textContent = data.istatistikler.ortalama_risk;
+            document.getElementById("admStatYuksekRisk").textContent = data.istatistikler.yuksek_riskli;
+            document.getElementById("admStatKullanici").textContent = data.istatistikler.toplam_kullanici;
+
+            // Hastalar tablosunu doldur
+            const pTbody = document.getElementById("adminPatientsTbody");
+            if (!data.hastalar || data.hastalar.length === 0) {
+                pTbody.innerHTML = "<tr><td colspan='8'>Henüz kayıtlı hasta analizi bulunmuyor.</td></tr>";
+            } else {
+                pTbody.innerHTML = data.hastalar.map(h => {
+                    let badgeClass = "badge-risk-low";
+                    if (h.risk_score >= 8) badgeClass = "badge-risk-high";
+                    else if (h.risk_score >= 4) badgeClass = "badge-risk-mid";
+
+                    return `
+                        <tr>
+                            <td>#${h.id}</td>
+                            <td><strong>${h.full_name}</strong></td>
+                            <td>${h.age}</td>
+                            <td>${h.bone_type}</td>
+                            <td>${h.smoking ? "Evet" : "Hayır"}</td>
+                            <td>${h.implant_size}</td>
+                            <td><span class="${badgeClass}">${h.risk_score} Puan</span></td>
+                            <td><button type="button" class="btn-mini-del" onclick="adminDeletePatient(${h.id})"><i class="fa-solid fa-trash"></i> Sil</button></td>
+                        </tr>
+                    `;
+                }).join("");
+            }
+
+            // Kullanıcılar tablosunu doldur
+            const uTbody = document.getElementById("adminUsersTbody");
+            if (!data.kullanicilar || data.kullanicilar.length === 0) {
+                uTbody.innerHTML = "<tr><td colspan='5'>Kayıtlı kullanıcı bulunamadı.</td></tr>";
+            } else {
+                uTbody.innerHTML = data.kullanicilar.map(u => `
+                    <tr>
+                        <td>#${u.id}</td>
+                        <td><strong>${u.full_name}</strong></td>
+                        <td>${u.email}</td>
+                        <td><span style="font-weight:600; color:#4338ca;">${u.role}</span></td>
+                        <td><button type="button" class="btn-mini-del" onclick="adminDeleteUser(${u.id})"><i class="fa-solid fa-user-xmark"></i> Sil</button></td>
+                    </tr>
+                `).join("");
+            }
+        } catch (err) {
+            alert("Sunucu bağlantı hatası!");
+        }
+    }
+
+    window.adminDeletePatient = async function (patientId) {
+        if (!confirm(`#${patientId} numaralı hastayı ve analiz kaydını kalıcı olarak silmek istiyor musunuz?`)) return;
+        const currentToken = localStorage.getItem("access_token");
+        const res = await fetch(`/klinik/patients/${patientId}`, {
+            method: "DELETE",
+            headers: { "Authorization": "Bearer " + currentToken }
+        });
+        if (res.ok) loadAdminDashboardData();
+        else alert("Hasta silinemedi.");
+    };
+
+    window.adminDeleteUser = async function (userId) {
+        if (!confirm(`#${userId} numaralı kullanıcıyı sistemden silmek istiyor musunuz?`)) return;
+        const currentToken = localStorage.getItem("access_token");
+        const res = await fetch(`/klinik/admin/users/${userId}`, {
+            method: "DELETE",
+            headers: { "Authorization": "Bearer " + currentToken }
+        });
+        const data = await res.json();
+        if (res.ok) loadAdminDashboardData();
+        else alert(data.detail || "Kullanıcı silinemedi.");
+    };
+
+    if (openAdminPanelBtn && adminModal) {
+        openAdminPanelBtn.addEventListener("click", () => {
+            adminModal.classList.add("active");
+            loadAdminDashboardData();
+        });
+    }
+    if (closeAdminModal && adminModal) {
+        closeAdminModal.addEventListener("click", () => adminModal.classList.remove("active"));
+    }
+    if (refreshAdminDataBtn) {
+        refreshAdminDataBtn.addEventListener("click", loadAdminDashboardData);
+    }
+
+    // ==========================================
+    // KDM FORM KUTUCUK VE GÖNDERİM KONTROLLERİ
+    // ==========================================
+    const chkSigara = document.getElementById("chkSigara");
+    const sigaraDetayBox = document.getElementById("sigaraDetayBox");
+    if (chkSigara) {
+        chkSigara.addEventListener("change", () => {
+            sigaraDetayBox.style.display = chkSigara.checked ? "block" : "none";
+        });
+    }
+
+    const chkDiyabet = document.getElementById("chkDiyabet");
+    const diyabetDetayBox = document.getElementById("diyabetDetayBox");
+    if (chkDiyabet) {
+        chkDiyabet.addEventListener("change", () => {
+            diyabetDetayBox.style.display = chkDiyabet.checked ? "block" : "none";
+        });
+    }
+
+    const chkOsteoporoz = document.getElementById("chkOsteoporoz");
+    const osteoporozDetayBox = document.getElementById("osteoporozDetayBox");
+    if (chkOsteoporoz) {
+        chkOsteoporoz.addEventListener("change", () => {
+            osteoporozDetayBox.style.display = chkOsteoporoz.checked ? "block" : "none";
+        });
+    }
+
+    const chkKemoterapi = document.getElementById("chkKemoterapi");
+    const kemoterapiDetayBox = document.getElementById("kemoterapiDetayBox");
+    if (chkKemoterapi) {
+        chkKemoterapi.addEventListener("change", () => {
+            kemoterapiDetayBox.style.display = chkKemoterapi.checked ? "block" : "none";
+        });
+    }
+
+    const chkRadyoterapi = document.getElementById("chkRadyoterapi");
+    const radyoterapiDetayBox = document.getElementById("radyoterapiDetayBox");
+    if (chkRadyoterapi) {
+        chkRadyoterapi.addEventListener("change", () => {
+            radyoterapiDetayBox.style.display = chkRadyoterapi.checked ? "block" : "none";
+        });
+    }
+
+    const chkIlacVar = document.getElementById("chkIlacVar");
+    const ilaclarContainer = document.getElementById("ilaclarContainer");
+    if (chkIlacVar) {
+        chkIlacVar.addEventListener("change", () => {
+            ilaclarContainer.style.display = chkIlacVar.checked ? "block" : "none";
+        });
+    }
+
+    const kdmModal = document.getElementById("kdmModal");
+    const openKdmBtn = document.getElementById("openKdmBtn");
+    const closeKdmModal = document.getElementById("closeKdmModal");
+
+    if (openKdmBtn && kdmModal) {
+        openKdmBtn.addEventListener("click", () => {
+            if (!localStorage.getItem("access_token")) {
+                alert("Analiz ekranını kullanmak için lütfen önce giriş yapın!");
+                window.location.href = "login.html";
+                return;
+            }
+            kdmModal.classList.add("active");
+        });
+    }
+    if (closeKdmModal && kdmModal) {
+        closeKdmModal.addEventListener("click", () => kdmModal.classList.remove("active"));
+    }
+
+    const kdmForm = document.getElementById("kdmAnalysisForm");
+    if (kdmForm) {
+        kdmForm.addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const currentToken = localStorage.getItem("access_token");
+            if (!currentToken) {
+                alert("Oturum süreniz dolmuş, lütfen tekrar giriş yapın.");
+                window.location.href = "login.html";
+                return;
+            }
+
+            const osteoporozSecili = chkOsteoporoz.checked;
+            const osteoporozYilStr = document.getElementById("kdmOsteoporozYil").value.trim();
+            if (osteoporozSecili && osteoporozYilStr === "") {
+                alert("UYARI: Osteoporoz (kemik erimesi) seçeneğini işaretlediniz. Risk analizi yapılabilmesi için kaç yıldır osteoporoz ilacı kullandığınızı girmeniz zorunludur!");
+                document.getElementById("kdmOsteoporozYil").focus();
+                return;
+            }
+
+            const kemoterapiSecili = chkKemoterapi.checked;
+            const kemoterapiYilStr = document.getElementById("kdmKemoterapiYil").value.trim();
+            const kemoterapiBolgeStr = document.getElementById("kdmKemoterapiBolge").value.trim();
+            if (kemoterapiSecili && (kemoterapiYilStr === "" || kemoterapiBolgeStr === "")) {
+                alert("UYARI: Kemoterapi geçmişi işaretlendi! Kaç yıl önce ve vücudun neresinde işlem gördüğünü girmeniz zorunludur.");
+                if (kemoterapiYilStr === "") document.getElementById("kdmKemoterapiYil").focus();
+                else document.getElementById("kdmKemoterapiBolge").focus();
+                return;
+            }
+
+            const radyoterapiSecili = chkRadyoterapi.checked;
+            const radyoterapiYilStr = document.getElementById("kdmRadyoterapiYil").value.trim();
+            const radyoterapiBolgeStr = document.getElementById("kdmRadyoterapiBolge").value.trim();
+            if (radyoterapiSecili && (radyoterapiYilStr === "" || radyoterapiBolgeStr === "")) {
+                alert("UYARI: Radyoterapi geçmişi işaretlendi! Kaç yıl önce ve vücudun neresinde işlem gördüğünü girmeniz zorunludur.");
+                if (radyoterapiYilStr === "") document.getElementById("kdmRadyoterapiYil").focus();
+                else document.getElementById("kdmRadyoterapiBolge").focus();
+                return;
+            }
+
+            const ilacListesi = [];
+            if (chkIlacVar.checked) {
+                document.querySelectorAll(".manuel-ilac-input").forEach(inp => {
+                    if (inp.value.trim() !== "") ilacListesi.push(inp.value.trim());
+                });
+            }
+
+            const payload = {
+                full_name: document.getElementById("kdmFullName").value,
+                yas: parseInt(document.getElementById("kdmYas").value, 10),
+                cinsiyet: document.getElementById("kdmCinsiyet").value,
+                kemik_tipi: document.getElementById("kdmKemikTipi").value,
+                kemik_genisligi_mm: parseFloat(document.getElementById("kdmGenislik").value),
+                kemik_yuksekligi_mm: parseFloat(document.getElementById("kdmYukseklik").value),
+                keyif_verici: document.getElementById("chkKeyifVerici").checked,
+                alkol: document.getElementById("chkAlkol").checked,
+                sigara_durumu: chkSigara.checked ? document.getElementById("kdmSigaraDetay").value : "YOK",
+                diyabet_durumu: chkDiyabet.checked ? document.getElementById("kdmDiyabetDetay").value : "YOK",
+                hipertansiyon: document.getElementById("chkHipertansiyon").checked,
+                kanser_gecmisi: document.getElementById("chkKanser").checked,
+                kemoterapi: kemoterapiSecili,
+                kemoterapi_yil_once: kemoterapiSecili ? parseFloat(kemoterapiYilStr) : null,
+                kemoterapi_bolge: kemoterapiSecili ? kemoterapiBolgeStr : "",
+                radyoterapi: radyoterapiSecili,
+                radyoterapi_yil_once: radyoterapiSecili ? parseFloat(radyoterapiYilStr) : null,
+                radyoterapi_bolge: radyoterapiSecili ? radyoterapiBolgeStr : "",
+                osteoporoz: osteoporozSecili,
+                osteoporoz_ilac_yil: osteoporozSecili ? parseFloat(osteoporozYilStr) : null,
+                ilaclar: ilacListesi,
+                agiz_hijyeni: document.getElementById("kdmHijyen").value
+            };
+
+            try {
+                const res = await fetch("/klinik/kdm/analyze", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": "Bearer " + currentToken
+                    },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+
+                if (!res.ok) {
+                    alert(data.detail || "Analiz sırasında hata oluştu.");
+                    return;
+                }
+
+                window.lastKdmResult = data;
+
+                document.getElementById("kdmResultBox").style.display = "block";
+                document.getElementById("kdmKararBaslik").textContent = "Klinik Karar: " + data.klinik_karar;
+                document.getElementById("kdmRiskBilgi").textContent = `${data.risk_puani} Puan (${data.risk_seviyesi} Risk)`;
+                document.getElementById("kdmImplantBilgi").textContent =
+                    (data.implant_onerisi.implant ? data.implant_onerisi.implant + " — " : "") + data.implant_onerisi.mesaj;
+                document.getElementById("kdmProtetikBilgi").textContent =
+                    data.protetik_onerisi.abutment
+                        ? `${data.protetik_onerisi.abutment} | ${data.protetik_onerisi.yukleme_protokolu}`
+                        : data.protetik_onerisi.mesaj;
+                document.getElementById("kdmDbBilgi").textContent = data.kayit_durumu;
+
+                const ul = document.getElementById("kdmUyarilarList");
+                ul.innerHTML = "";
+                (data.klinik_uyarilar || []).forEach(u => {
+                    const li = document.createElement("li");
+                    li.textContent = u;
+                    ul.appendChild(li);
+                });
+            } catch (err) {
+                alert("Sunucu bağlantı hatası!");
+            }
+        });
+    }
+});
+</script>
+<script src="script.js"></script>
+<section id="profil-gecmis" class="care-section">
+  <h2>Sağlık Profilim & Son İncelenen İmplantlar</h2>
+  <p>Karşılaştırma tablosunda incelediğiniz implant markaları hesabınıza kaydedilir.</p>
+  <button id="refreshHistoryBtn" type="button" style="padding:8px 16px; border:none; border-radius:6px; background:#0d6efd; color:#fff; cursor:pointer;">Geçmişimi Yenile</button>
+  <ul id="viewedHistoryList" style="margin-top:15px; line-height:1.8;"></ul>
+</section>
 </body>
 </html>
