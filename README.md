@@ -1,43 +1,36 @@
-# İmplant Platformu
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-İmplant Platformu, diş implantlarını 3D modeller ve eğitim kartlarıyla anlatan, Türkçe ve İngilizce bir web sitesidir.
+## Getting Started
 
-🔗 **Canlı site:** https://implant-sitesi.vercel.app
+First, run the development server:
 
-## Projenin Amacı
-İmplant tedavisi teknik terimlerle dolu olduğu için anlaşılması zor olabiliyor. Bu site, konuyu görsel ve sade bir dille anlatmayı amaçlar. Aynı bilgiyi hem hastaların hem de klinik tarafla ilgilenenlerin anlayabileceği şekilde sunar.
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
 
-## Site Nasıl Kullanılır?
-Ziyaretçi giriş sayfasındaki 3D implant modelini sürükleyerek döndürebilir ve implantın parçalarını görebilir: **kron** (görünen diş), **dayanak** (kronu taşıyan ara parça) ve **implant gövdesi** (çene kemiğine yerleşen kısım). Ardından eğitim kartlarından merak ettiği konuyu seçip inceleyebilir.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-## Eğitim Kartları
-Dört kategoride toplam 15 kart bulunur:
-- **Temel kavramlar**
-- **Anatomik ve yapısal sistemler**
-- **3D geometriler:** farklı implant gövde şekilleri
-- **Bağlantı ve klinik sistemler**
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-## İki Anlatım Modu
-- **Hasta modu:** Sade bir dille anlatır. Tedavinin adımlarını, diş hekimine sorulabilecek soruları, sık sorulan soruları ve iyileşme sırasında hangi belirtilerde hekime başvurulacağını gösterir.
-- **Klinik modu:** Teknik ayrıntılar verir. 5 soruluk bir test ve iki implant seçeneğini yan yana karşılaştıran bir araç içerir.
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Diğer Özellikler
-- **Kişisel notlar:** Kullanıcı açık rıza verirse yaş, eksik diş, kronik rahatsızlık ve sigara bilgisine göre ilgili kartlar önerilir.
-- **Üyelik:** Kayıt olma ve giriş yapma
-- **Açık ve koyu tema**
-- **Mobil uyum** ve klavyeyle kullanım
+## Learn More
 
-## Kullanılan Teknolojiler
-- HTML, CSS, JavaScript
-- Three.js (3D modeller)
+To learn more about Next.js, take a look at the following resources:
 
-## Önemli Notlar
-- Site eğitim amaçlıdır, diş hekimi muayenesinin yerini tutmaz.
-- Giriş sistemi demodur, bilgiler yalnızca tarayıcıda saklanır.
-- Proje yapay zeka desteğiyle geliştirilmiştir.
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-## Geliştirenler
-- Dilara Bozkurt
-- Gülnaz Bayar
-- Jan Kelekçier
-- Rümeysa Firdevs Sarıkaya
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
